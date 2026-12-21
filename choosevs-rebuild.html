@@ -1,0 +1,1381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='32' height='64' fill='%23ff4655'/%3E%3Crect x='32' width='32' height='64' fill='%232b3aef'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='900' font-size='24' fill='white' text-anchor='middle'%3EVS%3C/text%3E%3C/svg%3E" />
+<title>ChooseVS — Pick a side. See what everyone thinks.</title>
+<meta name="description" content="ChooseVS is the daily This-or-That battle arena: vote blind on food, cricket, football, tech and life's hardest choices, then reveal the result and challenge your friends. Available in English and বাংলা." />
+<link rel="canonical" href="https://choosevs.com/" />
+<link rel="alternate" hreflang="en" href="https://choosevs.com/?lang=en" />
+<link rel="alternate" hreflang="bn" href="https://choosevs.com/?lang=bn" />
+<link rel="alternate" hreflang="x-default" href="https://choosevs.com/" />
+<meta name="robots" content="index,follow,max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="ChooseVS" />
+<meta property="og:title" content="ChooseVS — Pick a side. See what everyone thinks." />
+<meta property="og:description" content="Vote first, results after. Biryani or Khichuri? Ronaldo or Messi? Today's battle is waiting." />
+<meta property="og:url" content="https://choosevs.com/" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="bn_BD" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="ChooseVS — Pick a side. See what everyone thinks." />
+<meta name="twitter:description" content="Daily blind-voting battles in English and বাংলা. Vote first — results after." />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"ChooseVS","url":"https://choosevs.com/","inLanguage":["en","bn"],"description":"Daily This-or-That blind voting battles, a weekly food Battle Arena, and classic comparisons in English and Bengali.","publisher":{"@type":"Organization","name":"ChooseVS","url":"https://choosevs.com/"}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#eef1f8; --surface:#ffffff; --surface2:#f6f8fd; --ink:#151936; --muted:#565e82;
+    --line:#dde2f0; --brand:#ff4655; --brand-dark:#c81e2e; --brand2:#2b3aef; --accent:#ffb703;
+    --arena-bg:#12162e; --arena-card:#1c2142; --arena-line:#2e3560; --arena-ink:#f2f4ff; --arena-muted:#a7add6;
+    --shadow:0 10px 30px rgba(21,25,54,.10); --shadow-lg:0 24px 60px rgba(21,25,54,.18); --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1020; --surface:#171b31; --surface2:#1c2140; --ink:#f2f4ff; --muted:#a7add6;
+      --line:#2a3054; --shadow:0 10px 30px rgba(0,0,0,.45); --shadow-lg:0 24px 60px rgba(0,0,0,.55);
+      --arena-bg:#090b18; --arena-card:#151a33; --arena-line:#262d52;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri",system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));-webkit-font-smoothing:antialiased}
+  h1,h2,h3,.display{font-family:"Baloo Da 2","Hind Siliguri",system-ui,sans-serif;line-height:1.1;margin:0}
+  a{color:inherit}
+  button{font:inherit;cursor:pointer;min-height:44px}
+  button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+  [hidden]{display:none!important}
+
+  /* header */
+  header.top{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .top-in{display:flex;align-items:center;gap:10px;padding:10px 16px;max-width:1120px;margin:0 auto}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Baloo Da 2",sans-serif;font-weight:800;font-size:1.45rem;flex:none}
+  .logo-mark{width:42px;height:42px;border-radius:12px;flex:none;display:grid;place-items:center;color:#fff;font-size:.95rem;font-weight:800;background:linear-gradient(115deg,var(--brand) 0 50%,var(--brand2) 50% 100%);box-shadow:0 6px 16px rgba(255,70,85,.35)}
+  .logo em{font-style:normal;color:var(--brand)}
+  .top nav{margin-left:auto;display:flex;gap:2px;align-items:center}
+  .top nav a{text-decoration:none;font-weight:600;color:var(--muted);padding:10px 11px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+  .top nav a:hover{color:var(--ink);background:var(--surface2)}
+  .lang-toggle{display:flex;flex:none;border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:3px;margin-left:6px}
+  .lang-toggle button{border:0;background:transparent;color:var(--muted);font-weight:700;font-size:.88rem;padding:6px 12px;border-radius:999px;min-height:36px}
+  .lang-toggle button[aria-pressed="true"]{background:linear-gradient(115deg,var(--brand),var(--brand2));color:#fff;box-shadow:0 4px 12px rgba(43,58,239,.3)}
+  @media (max-width:760px){.top nav a{padding:10px 6px;font-size:.9rem}.top nav a.nav-hide{display:none}.logo{font-size:1.2rem}.logo-mark{width:37px;height:37px}}
+  @media (max-width:430px){.top nav a{font-size:.84rem;padding:10px 4px}.lang-toggle button{padding:6px 9px;font-size:.82rem}}
+
+  /* hero */
+  .hero-band{position:relative;overflow:hidden;color:#fff;background:radial-gradient(900px 480px at 12% -10%,rgba(255,70,85,.55),transparent 60%),radial-gradient(900px 520px at 92% -20%,rgba(43,58,239,.65),transparent 62%),linear-gradient(160deg,#171b3d,#0d1026 70%)}
+  .hero-band::after{content:"";position:absolute;inset:0;opacity:.14;background-image:radial-gradient(circle at 1px 1px,#fff 1.5px,transparent 0);background-size:22px 22px;pointer-events:none}
+  .hero{position:relative;z-index:1;padding:52px 0 44px;text-align:center}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);border-radius:999px;padding:7px 16px;font-weight:700;font-size:.9rem}
+  .hero-badge .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(255,183,3,.25)}
+  .hero h1{font-size:clamp(2.5rem,8vw,4.4rem);font-weight:800;margin-top:18px;letter-spacing:.2px}
+  .hero h1 .vs-word{display:inline-block;color:#fff;padding:.02em .3em;border-radius:.32em;transform:rotate(-2deg);background:linear-gradient(115deg,var(--brand) 0 50%,var(--brand2) 50% 100%);box-shadow:0 12px 30px rgba(255,70,85,.4)}
+  .hero .tagline{font-size:clamp(1.12rem,3.4vw,1.45rem);font-weight:700;margin:16px auto 0;max-width:36rem}
+  .hero .how{color:#c6cbf0;margin:10px auto 0;max-width:38rem;font-size:1.02rem;line-height:1.6}
+  .hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+  .btn{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:13px 28px;border-radius:999px;font-weight:800;text-decoration:none;border:0;font-size:1rem}
+  .btn-primary{background:linear-gradient(115deg,var(--brand),#ff7a45);color:#fff;box-shadow:0 14px 34px rgba(255,70,85,.45)}
+  .btn-primary:hover{filter:brightness(1.07)}
+  .btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.4)}
+  .btn-ghost:hover{background:rgba(255,255,255,.18)}
+  .hero-stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+  .hero-stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:14px 22px;min-width:132px}
+  .hero-stat b{display:block;font-family:"Baloo Da 2",sans-serif;font-size:1.55rem;line-height:1.1}
+  .hero-stat span{color:#c6cbf0;font-weight:600;font-size:.88rem}
+  .progress-pill{display:inline-flex;align-items:center;gap:10px;margin-top:22px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:9px 18px 9px 12px;font-weight:700}
+  .progress-track{width:110px;height:10px;border-radius:999px;background:rgba(255,255,255,.25);overflow:hidden}
+  .progress-fill{display:block;height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--brand),var(--accent));transition:width .5s ease}
+  @media (max-width:560px){.hero{padding:38px 0 34px}.hero-stat{min-width:100px;padding:12px 14px;flex:1}.progress-track{width:64px}}
+
+  /* trending ticker */
+  .ticker{background:var(--ink);color:var(--bg);overflow:hidden}
+  .ticker-track{display:flex;gap:0;width:max-content;animation:ticker 36s linear infinite;padding:10px 0}
+  .ticker:hover .ticker-track{animation-play-state:paused}
+  .ticker-track span{font-weight:700;white-space:nowrap;padding:0 18px}
+  .ticker-track b{color:var(--accent)}
+  @keyframes ticker{to{transform:translateX(-50%)}}
+
+  section{padding:34px 0 6px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .sec-head h2{font-size:clamp(1.55rem,4.5vw,2.15rem);font-weight:800}
+  .sec-head .bn{color:var(--brand);font-family:"Baloo Da 2",sans-serif;font-weight:700}
+  .sec-sub{color:var(--muted);margin:0 0 18px;max-width:46rem;line-height:1.6}
+
+  /* battles */
+  .battle{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin:0 0 18px;scroll-margin-top:84px}
+  .battle.flash{animation:flash 1.6s ease}
+  @keyframes flash{0%,60%{box-shadow:0 0 0 4px var(--accent),var(--shadow)}100%{box-shadow:var(--shadow)}}
+  .battle-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .chip-cat{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--surface2);border:1px solid var(--line);color:var(--muted);padding:5px 10px;border-radius:999px}
+  .chip-today{background:var(--accent);border-color:var(--accent);color:#3a2a00}
+  .battle .fun{color:var(--muted);margin:0;font-weight:500}
+  .versus{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .side{position:relative;border:0;border-radius:16px;color:#fff;text-align:center;overflow:hidden;padding:28px 10px 24px;min-height:152px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:transform .15s ease,filter .15s ease}
+  .side::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;background-image:radial-gradient(circle at 1px 1px,#fff 1.6px,transparent 0);background-size:18px 18px}
+  .side:hover{transform:translateY(-2px);filter:brightness(1.06)}
+  .side:active{transform:scale(.985)}
+  .side .main-name{font-family:"Baloo Da 2",sans-serif;font-weight:800;font-size:clamp(1.5rem,5.4vw,2.1rem);line-height:1.15;position:relative;z-index:1}
+  .side .alt-name{font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.85rem;opacity:.92;position:relative;z-index:1}
+  .side .tap-hint{margin-top:10px;font-size:.82rem;font-weight:600;background:rgba(255,255,255,.22);padding:4px 12px;border-radius:999px;position:relative;z-index:1}
+  .side .pct{font-family:"Baloo Da 2",sans-serif;font-weight:800;font-size:clamp(1.9rem,6vw,2.6rem);line-height:1;margin-top:8px;position:relative;z-index:1}
+  .side .votes-approx{font-size:.85rem;font-weight:600;opacity:.92;position:relative;z-index:1}
+  .side .your-pick{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:2;white-space:nowrap;background:#fff;color:#151936;font-size:.75rem;font-weight:800;padding:4px 10px;border-radius:999px;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+  .side.loser{filter:saturate(.55) brightness(.88)}
+  .vs-badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-4deg);z-index:3;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-family:"Baloo Da 2",sans-serif;font-weight:800;font-size:1.05rem;border:3px solid var(--surface);box-shadow:0 8px 20px rgba(0,0,0,.28);pointer-events:none}
+  .battle.large .side{min-height:204px}
+  .battle.large .main-name{font-size:clamp(2rem,8vw,3rem)}
+  .result-bar{display:flex;height:14px;border-radius:999px;overflow:hidden;margin-top:14px;background:var(--line)}
+  .result-bar .seg{height:100%;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+  .blind-note{display:flex;align-items:center;gap:8px;color:var(--muted);font-weight:600;margin-top:14px;font-size:.95rem}
+  .blind-note svg{flex:none}
+  .tally-note{color:var(--muted);font-size:.82rem;margin:10px 0 0}
+  .battle-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+  .battle-foot .share-label{font-weight:700;color:var(--muted);font-size:.9rem}
+  .share-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font-weight:700;font-size:.9rem;padding:8px 14px;border-radius:999px;text-decoration:none;min-height:44px}
+  .share-btn:hover{border-color:var(--muted)}
+  .share-btn svg{width:17px;height:17px;flex:none}
+  .share-btn.copied{background:#0f9d63;border-color:#0f9d63;color:#fff}
+  .change-note{margin-left:auto;color:var(--muted);font-size:.85rem;font-weight:600}
+
+  .controls{margin:6px 0 18px}
+  .search-box{position:relative;max-width:540px}
+  .search-box svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted)}
+  .search-box input{width:100%;font:inherit;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:13px 18px 13px 46px;min-height:52px;box-shadow:var(--shadow)}
+  .search-box input::placeholder{color:var(--muted);font-weight:500}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chip{border:1px solid var(--line);background:var(--surface);color:var(--muted);font-weight:700;padding:9px 16px;border-radius:999px}
+  .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .grid{display:grid;grid-template-columns:1fr}
+  @media (min-width:860px){.grid{grid-template-columns:1fr 1fr;gap:0 18px}.battle.large{max-width:880px;margin-left:auto;margin-right:auto}}
+  .empty{text-align:center;background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);padding:36px 20px;color:var(--muted);font-weight:600}
+  .empty button{margin-top:12px;border:0;background:var(--brand);color:#fff;font-weight:700;padding:10px 20px;border-radius:999px}
+
+  .promo{border-radius:var(--radius);padding:28px 24px;margin:10px 0 4px;color:#fff;text-align:center;background:linear-gradient(115deg,#ff4655,#ff7a45 55%,#ffb703);box-shadow:0 14px 34px rgba(255,70,85,.30)}
+  .promo h3{font-size:clamp(1.4rem,4.5vw,1.9rem);font-weight:800}
+  .promo p{margin:8px auto 16px;max-width:34rem;font-weight:600;opacity:.96;line-height:1.6}
+  .promo a{display:inline-flex;align-items:center;min-height:48px;background:#fff;color:#c81e2e;font-weight:800;text-decoration:none;padding:11px 26px;border-radius:999px}
+
+  /* arena */
+  .arena{background:var(--arena-bg);color:var(--arena-ink);border-radius:26px;padding:28px 18px 32px;margin-top:8px;box-shadow:var(--shadow-lg)}
+  .arena .sec-head h2{color:var(--arena-ink)}
+  .arena .sec-head .bn{color:var(--accent)}
+  .arena .sec-sub{color:var(--arena-muted)}
+  .arena-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:20px}
+  .arena-meta .pill{border:1px solid var(--arena-line);background:var(--arena-card);border-radius:999px;padding:7px 14px;font-weight:700;font-size:.9rem}
+  .arena-reset{margin-left:auto;border:1px solid var(--arena-line);background:transparent;color:var(--arena-ink);font-weight:700;padding:9px 16px;border-radius:999px}
+  .bracket{display:grid;grid-template-columns:1fr;gap:26px}
+  @media (min-width:960px){.bracket{grid-template-columns:repeat(4,1fr);gap:16px;align-items:start}}
+  .round-col h3{font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;text-align:center;font-family:"Hind Siliguri",sans-serif;font-weight:700}
+  .match{background:var(--arena-card);border:1px solid var(--arena-line);border-radius:16px;padding:8px;margin-bottom:12px}
+  .match .match-no{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--arena-muted);padding:2px 8px 6px}
+  .arena-pick{width:100%;display:flex;align-items:center;gap:8px;text-align:left;border:1px solid transparent;background:transparent;color:var(--arena-ink);border-radius:11px;padding:10px 12px;font-weight:700;flex-wrap:wrap}
+  .arena-pick .main{font-family:"Baloo Da 2",sans-serif;font-size:1.08rem}
+  .arena-pick .alt{color:var(--arena-muted);font-size:.82rem;font-weight:600}
+  .arena-pick:hover:not(:disabled){background:rgba(255,255,255,.07)}
+  .arena-pick.picked{background:linear-gradient(90deg,rgba(255,70,85,.28),rgba(255,183,3,.22));border-color:var(--accent)}
+  .arena-pick.picked::after{content:"✓";margin-left:auto;color:var(--accent);font-weight:800}
+  .arena-pick:disabled{opacity:.45;cursor:default}
+  .match .divider{height:1px;background:var(--arena-line);margin:2px 8px}
+  .champion{margin-top:8px;border:2px dashed var(--accent);border-radius:20px;padding:24px 18px;text-align:center;background:radial-gradient(ellipse at center,rgba(255,183,3,.14),transparent 70%)}
+  .champion .crown{font-size:2rem;line-height:1;color:var(--accent)}
+  .champion h3{font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-family:"Hind Siliguri",sans-serif;margin:8px 0 6px}
+  .champion .name{font-family:"Baloo Da 2",sans-serif;font-weight:800;font-size:clamp(1.7rem,6vw,2.4rem)}
+  .champion .sub{color:var(--arena-muted);font-weight:600;margin:4px 0 0}
+
+  /* comparisons + guides + faq */
+  .compare-grid{display:grid;grid-template-columns:1fr;gap:18px}
+  @media (min-width:960px){.compare-grid{grid-template-columns:repeat(3,1fr)}}
+  .compare{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+  .compare h3{font-size:1.3rem;font-weight:800;text-align:center}
+  .compare h3 .v{color:var(--brand)}
+  .compare .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .compare h4{margin:0 0 8px;font-size:.95rem}
+  .compare ul{margin:0;padding:0;list-style:none}
+  .compare li{position:relative;padding:5px 0 5px 20px;color:var(--muted);font-weight:500;font-size:.94rem;line-height:1.45}
+  .compare li::before{content:"";position:absolute;left:2px;top:13px;width:8px;height:8px;border-radius:50%;background:var(--brand)}
+  .compare .col-b li::before{background:var(--brand2)}
+  .verdict{margin-top:16px;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:600;line-height:1.55}
+  .verdict strong{color:var(--brand)}
+  .guide-grid{display:grid;grid-template-columns:1fr;gap:18px}
+  @media (min-width:900px){.guide-grid{grid-template-columns:repeat(3,1fr)}}
+  .guide{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;display:flex;flex-direction:column}
+  .guide .tag{align-self:flex-start;font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:linear-gradient(115deg,var(--brand),var(--brand2));padding:5px 12px;border-radius:999px}
+  .guide h3{font-size:1.35rem;font-weight:800;margin:14px 0 8px}
+  .guide p{color:var(--muted);line-height:1.65;margin:0 0 10px;font-weight:500}
+  .guide details{margin-top:auto}
+  .guide summary{cursor:pointer;font-weight:800;color:var(--brand);padding:10px 0;min-height:44px}
+  .guide details p{font-size:.96rem}
+  .faq-list{display:grid;gap:12px;max-width:820px}
+  .faq{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:6px 20px}
+  .faq summary{cursor:pointer;font-weight:800;font-size:1.05rem;padding:14px 0;min-height:44px}
+  .faq p{color:var(--muted);line-height:1.65;margin:0 0 16px;font-weight:500}
+
+  /* info pages (About / Contact / legal) */
+  .page-view{padding:40px 0 10px}
+  .page-card{background:var(--surface);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow-lg);padding:clamp(24px,5vw,48px);max-width:860px;margin:0 auto}
+  .page-card .kicker{color:var(--brand);font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:.8rem;margin:0 0 8px}
+  .page-card h1{font-size:clamp(2rem,6vw,2.9rem);font-weight:800;margin-bottom:10px}
+  .page-card .updated{color:var(--muted);font-weight:600;margin:0 0 8px}
+  .page-card h2{font-size:1.35rem;font-weight:800;margin:28px 0 8px}
+  .page-card p,.page-card li{color:var(--muted);line-height:1.75;font-weight:500}
+  .page-card p{margin:0 0 12px}
+  .page-card ul{margin:0 0 12px;padding-left:22px}
+  .page-card a{color:var(--brand);font-weight:700}
+  .page-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:26px auto 0;max-width:860px}
+  .page-nav a{text-decoration:none;font-weight:700;color:var(--muted);background:var(--surface);border:1px solid var(--line);padding:10px 16px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+  .page-nav a[aria-current="page"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .contact-form{display:grid;gap:14px;margin-top:20px}
+  .contact-form label{font-weight:700;display:grid;gap:6px}
+  .contact-form input,.contact-form select,.contact-form textarea{font:inherit;font-weight:500;color:var(--ink);background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:13px 16px;min-height:52px;width:100%}
+  .contact-form textarea{min-height:140px;resize:vertical}
+  .contact-form .btn-primary{justify-content:center;cursor:pointer}
+  .contact-cards{display:grid;grid-template-columns:1fr;gap:14px;margin:20px 0 4px}
+  @media (min-width:680px){.contact-cards{grid-template-columns:1fr 1fr}}
+  .contact-card{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .contact-card h3{font-size:1.05rem;margin-bottom:6px}
+  .contact-card p{margin:0}
+
+  /* footer */
+  footer{margin-top:52px;background:#0d1026;color:#c6cbf0}
+  .foot-grid{display:grid;grid-template-columns:1fr;gap:28px;padding:44px 0 12px}
+  @media (min-width:820px){.foot-grid{grid-template-columns:1.5fr 1fr 1fr 1fr}}
+  footer h3{font-size:1.08rem;font-weight:800;margin-bottom:12px;color:#fff}
+  footer p,footer li{line-height:1.65;font-weight:500}
+  footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+  footer ul a{text-decoration:none;display:inline-flex;align-items:center;min-height:36px;padding:3px 0}
+  footer ul a:hover{color:#fff;text-decoration:underline}
+  .foot-logo{display:flex;align-items:center;gap:10px;font-family:"Baloo Da 2",sans-serif;font-weight:800;font-size:1.4rem;color:#fff;text-decoration:none;margin-bottom:12px}
+  .foot-logo em{font-style:normal;color:var(--brand)}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.14);padding:18px 0 calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:.9rem;font-weight:600;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+  .toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:var(--ink);color:var(--bg);font-weight:700;padding:12px 22px;border-radius:999px;box-shadow:0 14px 34px rgba(0,0,0,.35);z-index:90;transition:transform .35s cubic-bezier(.2,.9,.3,1.2),opacity .25s ease;max-width:92vw;text-align:center;opacity:0;visibility:hidden;pointer-events:none}
+  .toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.ticker-track{animation:none;flex-wrap:wrap;width:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="#top" aria-label="ChooseVS home"><span class="logo-mark">VS</span><span>Choose<em>VS</em></span></a>
+    <nav aria-label="Sections">
+      <a href="#battles" data-i18n="navBattles">Battles</a>
+      <a href="#arena" data-i18n="navArena">Arena</a>
+      <a href="#guides" class="nav-hide" data-i18n="navGuides">Guides</a>
+      <a href="#/about" class="nav-hide" data-i18n="navAbout">About</a>
+    </nav>
+    <div class="lang-toggle" role="group" aria-label="Language / ভাষা">
+      <button type="button" id="langEn" aria-pressed="true">EN</button>
+      <button type="button" id="langBn" aria-pressed="false" lang="bn">বাংলা</button>
+    </div>
+  </div>
+</header>
+
+<div id="homeView">
+  <div class="hero-band">
+    <div class="wrap hero">
+      <span class="hero-badge"><span class="dot" aria-hidden="true"></span><span data-i18n="heroBadge">A featured battle rotates in every day</span></span>
+      <h1><span data-i18n="heroThis">This</span> <span class="vs-word">VS</span> <span data-i18n="heroThat">That</span></h1>
+      <p class="tagline" data-i18n="heroTagline">Pick a side. See what everyone thinks.</p>
+      <p class="how" data-i18n="heroHow">Every battle is blind: vote first, and only then do the results appear. No peeking, no bandwagon — just your honest pick, then share it and start the argument properly.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#today" data-i18n="heroCtaToday">Vote in today's battle</a>
+        <a class="btn btn-ghost" href="#arena" data-i18n="heroCtaArena">Enter the Battle Arena</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><b>12</b><span data-i18n="statBattles">Blind battles</span></div>
+        <div class="hero-stat"><b>16</b><span data-i18n="statArena">Arena contenders</span></div>
+        <div class="hero-stat"><b>2</b><span data-i18n="statLangs">Languages · EN + বাংলা</span></div>
+        <div class="hero-stat"><b>1</b><span data-i18n="statDays">Featured battle every day</span></div>
+      </div>
+      <div>
+        <span class="progress-pill" aria-live="polite">
+          <span class="progress-track"><span class="progress-fill" id="progressFill"></span></span>
+          <span id="progressText">You have voted in 0 of 12 battles</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
+
+  <main class="wrap" id="top">
+    <section id="today" aria-labelledby="todayTitle" style="scroll-margin-top:84px">
+      <div class="sec-head"><h2 id="todayTitle" data-i18n="todayTitle">Today's Battle</h2><span class="bn" id="todayDate"></span></div>
+      <p class="sec-sub" data-i18n="todaySub">One featured battle rotates in every day, chosen for the whole world. Results stay hidden until you vote — trust your gut before you see the crowd.</p>
+      <div id="todayBattle"></div>
+    </section>
+
+    <section id="battles" aria-labelledby="battlesTitle" style="scroll-margin-top:84px">
+      <div class="sec-head"><h2 id="battlesTitle" data-i18n="battlesTitle">All Battles</h2><span class="bn" data-i18n="battlesBn">সব লড়াই</span></div>
+      <p class="sec-sub" data-i18n="battlesSub">Food, cricket, football, tech and life's hardest questions. Tap a side to vote — tap the other side any time to change your mind.</p>
+      <div class="controls">
+        <div class="search-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+          <input id="search" type="search" placeholder="Search battles — try “biryani” or “মেসি”" aria-label="Search battles" autocomplete="off" />
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+      </div>
+      <div class="grid" id="battleGrid"></div>
+      <div class="empty" id="emptyState" hidden>
+        <p style="margin:0" data-i18n="emptyText">No battle matches that search yet.</p>
+        <button type="button" id="clearFilters" data-i18n="emptyBtn">Show all battles</button>
+      </div>
+    </section>
+
+    <div class="promo">
+      <h3 data-i18n="promoTitle">A featured battle every day — don't break the streak</h3>
+      <p data-i18n="promoText">Come back tomorrow for the next featured face-off, and settle this week's food fight in the Battle Arena below. Send today's battle to your group chat and see who dares to disagree with you.</p>
+      <a href="#arena" data-i18n="promoBtn">Enter the Arena</a>
+    </div>
+
+    <section id="arena" aria-labelledby="arenaTitle" style="scroll-margin-top:84px">
+      <div class="arena">
+        <div class="sec-head"><h2 id="arenaTitle" data-i18n="arenaTitle">Weekly Battle Arena</h2><span class="bn" data-i18n="arenaBn">খাবারের মহাযুদ্ধ</span></div>
+        <p class="sec-sub" data-i18n="arenaSub">This week's arena: 16 beloved foods, one champion. Pick a winner in every match-up and carry your favourites through the quarter-finals and semi-finals to the final.</p>
+        <div class="arena-meta">
+          <span class="pill" id="arenaProgress">0 of 15 matches decided</span>
+          <span class="pill" data-i18n="arenaMeta">16 foods · single elimination</span>
+          <button type="button" class="arena-reset" id="arenaReset" data-i18n="arenaReset">Reset bracket</button>
+        </div>
+        <div class="bracket" id="bracket"></div>
+        <div class="champion" id="championBox" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="comparisons" aria-labelledby="compareTitle" style="scroll-margin-top:84px">
+      <div class="sec-head"><h2 id="compareTitle" data-i18n="compareTitle">Classic Comparisons</h2><span class="bn" data-i18n="compareBn">চিরকালের তর্ক</span></div>
+      <p class="sec-sub" data-i18n="compareSub">The arguments that never die, broken down in seconds. Read the points for each side, weigh the verdict, then go vote your conscience above.</p>
+      <div class="compare-grid" id="compareGrid"></div>
+    </section>
+
+    <section id="guides" aria-labelledby="guidesTitle" style="scroll-margin-top:84px">
+      <div class="sec-head"><h2 id="guidesTitle" data-i18n="guidesTitle">Guides &amp; Stories</h2><span class="bn" data-i18n="guidesBn">গাইড ও গল্প</span></div>
+      <p class="sec-sub" data-i18n="guidesSub">Why blind voting works, how the great food debates began, and how to win (or gracefully lose) a This-or-That argument with your friends.</p>
+      <div class="guide-grid" id="guideGrid"></div>
+    </section>
+
+    <section id="faq" aria-labelledby="faqTitle" style="scroll-margin-top:84px">
+      <div class="sec-head"><h2 id="faqTitle" data-i18n="faqTitle">Frequently Asked Questions</h2><span class="bn" data-i18n="faqBn">সাধারণ প্রশ্ন</span></div>
+      <p class="sec-sub" data-i18n="faqSub">Everything you need to know about voting, results, languages and sharing on ChooseVS.</p>
+      <div class="faq-list" id="faqList"></div>
+    </section>
+  </main>
+</div>
+
+<div id="pageView" class="wrap page-view" hidden>
+  <article class="page-card" id="pageCard"></article>
+  <nav class="page-nav" id="pageNav" aria-label="Site pages"></nav>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="foot-logo" href="#top"><span class="logo-mark">VS</span><span>Choose<em>VS</em></span></a>
+        <p data-i18n="footAbout">ChooseVS is the daily This-or-That playground for the debates we all have — over cha, at the cricket, in the group chat. Pick a side, see how the crowd leans, and share the battle to start the argument properly. Available worldwide in English and বাংলা.</p>
+      </div>
+      <div>
+        <h3 data-i18n="footPlay">Play</h3>
+        <ul>
+          <li><a href="#today" data-i18n="footToday">Today's Battle</a></li>
+          <li><a href="#battles" data-i18n="navBattles">Battles</a></li>
+          <li><a href="#arena" data-i18n="navArena">Arena</a></li>
+          <li><a href="#comparisons" data-i18n="footCompare">Classic Comparisons</a></li>
+          <li><a href="#guides" data-i18n="navGuides">Guides</a></li>
+          <li><a href="#faq" data-i18n="footFaq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="footCompany">Company</h3>
+        <ul>
+          <li><a href="#/about" data-i18n="navAbout">About Us</a></li>
+          <li><a href="#/contact" data-i18n="footContact">Contact Us</a></li>
+          <li><a href="#/editorial" data-i18n="footEditorial">Editorial Policy</a></li>
+          <li><a href="#/advertise" data-i18n="footAdvertise">Advertise With Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="footLegal">Legal</h3>
+        <ul>
+          <li><a href="#/privacy" data-i18n="footPrivacy">Privacy Policy</a></li>
+          <li><a href="#/terms" data-i18n="footTerms">Terms &amp; Conditions</a></li>
+          <li><a href="#/cookies" data-i18n="footCookies">Cookie Policy</a></li>
+          <li><a href="#/disclaimer" data-i18n="footDisclaimer">Disclaimer</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span id="copyright">© 2026 ChooseVS. All rights reserved.</span>
+      <span data-i18n="footTagline">Pick a side. See what everyone thinks.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var SITE = "https://choosevs.com/";
+  var CONTACT_EMAIL = "contact@choosevs.com";
+
+  /* ================= i18n ================= */
+  var T = {
+    en:{
+      navBattles:"Battles",navArena:"Arena",navGuides:"Guides",navAbout:"About",
+      heroBadge:"A featured battle rotates in every day",heroThis:"This",heroThat:"That",
+      heroTagline:"Pick a side. See what everyone thinks.",
+      heroHow:"Every battle is blind: vote first, and only then do the results appear. No peeking, no bandwagon — just your honest pick, then share it and start the argument properly.",
+      heroCtaToday:"Vote in today's battle",heroCtaArena:"Enter the Battle Arena",
+      statBattles:"Blind battles",statArena:"Arena contenders",statLangs:"Languages · EN + বাংলা",statDays:"Featured battle every day",
+      todayTitle:"Today's Battle",todaySub:"One featured battle rotates in every day, chosen for the whole world. Results stay hidden until you vote — trust your gut before you see the crowd.",
+      battlesTitle:"All Battles",battlesBn:"সব লড়াই",
+      battlesSub:"Food, cricket, football, tech and life's hardest questions. Tap a side to vote — tap the other side any time to change your mind.",
+      emptyText:"No battle matches that search yet.",emptyBtn:"Show all battles",
+      promoTitle:"A featured battle every day — don't break the streak",
+      promoText:"Come back tomorrow for the next featured face-off, and settle this week's food fight in the Battle Arena below. Send today's battle to your group chat and see who dares to disagree with you.",
+      promoBtn:"Enter the Arena",
+      arenaTitle:"Weekly Battle Arena",arenaBn:"খাবারের মহাযুদ্ধ",
+      arenaSub:"This week's arena: 16 beloved foods, one champion. Pick a winner in every match-up and carry your favourites through the quarter-finals and semi-finals to the final.",
+      arenaMeta:"16 foods · single elimination",arenaReset:"Reset bracket",
+      compareTitle:"Classic Comparisons",compareBn:"চিরকালের তর্ক",
+      compareSub:"The arguments that never die, broken down in seconds. Read the points for each side, weigh the verdict, then go vote your conscience above.",
+      guidesTitle:"Guides & Stories",guidesBn:"গাইড ও গল্প",
+      guidesSub:"Why blind voting works, how the great food debates began, and how to win (or gracefully lose) a This-or-That argument with your friends.",
+      faqTitle:"Frequently Asked Questions",faqBn:"সাধারণ প্রশ্ন",
+      faqSub:"Everything you need to know about voting, results, languages and sharing on ChooseVS.",
+      footAbout:"ChooseVS is the daily This-or-That playground for the debates we all have — over cha, at the cricket, in the group chat. Pick a side, see how the crowd leans, and share the battle to start the argument properly. Available worldwide in English and বাংলা.",
+      footPlay:"Play",footToday:"Today's Battle",footCompare:"Classic Comparisons",footFaq:"FAQ",
+      footCompany:"Company",footContact:"Contact Us",footEditorial:"Editorial Policy",footAdvertise:"Advertise With Us",
+      footLegal:"Legal",footPrivacy:"Privacy Policy",footTerms:"Terms & Conditions",footCookies:"Cookie Policy",footDisclaimer:"Disclaimer",
+      footTagline:"Pick a side. See what everyone thinks.",
+      searchPh:"Search battles — try “biryani” or “মেসি”",
+      progress0:"You have voted in {n} of {total} battles",
+      progressAll:"You voted in all {total} battles — champion voter!",
+      tapVote:"Tap to vote",yourPick:"✓ Your pick",votes:"votes",
+      blindNote:"Results are hidden until you vote. Trust your gut!",
+      tallyNote:"Sample starting tally plus votes from this browser — not live site-wide totals yet. Tap the other side to change your vote.",
+      challenge:"Challenge friends:",
+      votesSoFar:"{n} votes so far",todayChip:"Today's battle",
+      shareText:"{a} vs {b} — who wins? Vote blind on ChooseVS:",
+      toastPicked:"You picked {name} — results revealed!",
+      toastChanged:"Vote changed to {name}.",
+      toastAlready:"That's already your pick — {name}!",
+            arenaProgress:"{n} of 15 matches decided",
+      round16:"Round of 16",qf:"Quarter-finals",sf:"Semi-finals",final:"Final",
+      match:"Match",winnerOf:"Winner of {round} match {n}",
+      champion:"Champion",yourChampion:"Your Champion",
+      championSub:"The food that beat them all in your arena. Share your champion with your friends!",
+      championEmptySub:"Decide every match-up above and your champion will be crowned here.",
+      toastChampion:"{name} is your arena champion!",
+      toastReset:"Bracket reset — pick your winners again.",
+      verdict:"Verdict:",readMore:"Read the full guide",readLess:"Show less",
+      all:"All",updated:"Last updated: 21 December 2026",
+      backHome:"← Back to battles"
+    },
+    bn:{
+      navBattles:"লড়াই",navArena:"অ্যারেনা",navGuides:"গাইড",navAbout:"আমাদের সম্পর্কে",
+      heroBadge:"প্রতিদিন একটি করে ফিচার্ড লড়াই আসে",heroThis:"এটা",heroThat:"ওটা",
+      heroTagline:"একটা বেছে নাও। দেখো সবাই কী ভাবছে।",
+      heroHow:"প্রতিটি লড়াই অন্ধ ভোটের: আগে ভোট দাও, তারপরই ফলাফল দেখা যাবে। উঁকি দেওয়া যাবে না, ভিড়ের পিছনে ছোটাও না — শুধু তোমার সৎ পছন্দ, তারপর শেয়ার করে তর্কটা জমিয়ে তোলো।",
+      heroCtaToday:"আজকের লড়াইয়ে ভোট দাও",heroCtaArena:"ব্যাটল অ্যারেনায় ঢোকো",
+      statBattles:"অন্ধ ভোটের লড়াই",statArena:"অ্যারেনার প্রতিদ্বন্দ্বী",statLangs:"ভাষা · বাংলা + EN",statDays:"প্রতিদিন একটি ফিচার্ড লড়াই",
+      todayTitle:"আজকের লড়াই",todaySub:"প্রতিদিন একটি করে ফিচার্ড লড়াই ঘুরে আসে, সারা বিশ্বের জন্য বাছাই করা। ভোট না দেওয়া পর্যন্ত ফলাফল লুকানো থাকবে — ভিড়ের মত দেখার আগে নিজের মনের কথা শোনো।",
+      battlesTitle:"সব লড়াই",battlesBn:"All Battles",
+      battlesSub:"খাবার, ক্রিকেট, ফুটবল, প্রযুক্তি আর জীবনের সবচেয়ে কঠিন প্রশ্ন। ভোট দিতে এক পাশে ট্যাপ করো — মত বদলাতে চাইলে অন্য পাশে ট্যাপ করলেই হবে।",
+      emptyText:"এই খোঁজের সঙ্গে মিলে এমন লড়াই এখনো নেই।",emptyBtn:"সব লড়াই দেখাও",
+      promoTitle:"প্রতিদিন ফিচার্ড লড়াই — ধারাবাহিকতা ভাঙো না",
+      promoText:"কাল আবার এসো পরের ফিচার্ড মুখোমুখি লড়াইয়ের জন্য, আর নিচের ব্যাটল অ্যারেনায় এই সপ্তাহের খাবারের যুদ্ধের মীমাংসা করো। আজকের লড়াইটা তোমার গ্রুপ চ্যাটে পাঠিয়ে দেখো, কে তোমার সঙ্গে দ্বিমত করতে সাহস করে।",
+      promoBtn:"অ্যারেনায় ঢোকো",
+      arenaTitle:"সাপ্তাহিক ব্যাটল অ্যারেনা",arenaBn:"খাবারের মহাযুদ্ধ",
+      arenaSub:"এই সপ্তাহের অ্যারেনা: প্রিয় ১৬টি খাবার, একজন চ্যাম্পিয়ন। প্রতিটি ম্যাচে বিজয়ী বেছে নাও এবং তোমার পছন্দগুলোকে কোয়ার্টার-ফাইনাল ও সেমি-ফাইনাল পেরিয়ে ফাইনাল পর্যন্ত নিয়ে যাও।",
+      arenaMeta:"১৬টি খাবার · একবার হারলেই বিদায়",arenaReset:"ব্র্যাকেট আবার শুরু করো",
+      compareTitle:"চিরকালের তুলনা",compareBn:"Classic Comparisons",
+      compareSub:"যে তর্কগুলো কখনো মরে না, সেগুলো কয়েক সেকেন্ডেই ভেঙে বোঝানো হয়েছে। দুই পাশের যুক্তি পড়ো, রায়টা ভেবে দেখো, তারপর উপরে গিয়ে মনের কথা অনুযায়ী ভোট দাও।",
+      guidesTitle:"গাইড ও গল্প",guidesBn:"Guides & Stories",
+      guidesSub:"অন্ধ ভোট কেন কাজ করে, মহা খাবার-তর্কগুলো কীভাবে শুরু হলো, আর বন্ধুদের সঙ্গে এটা-না-ওটা তর্কে কীভাবে জিতবে (বা সম্মানের সঙ্গে হারবে)।",
+      faqTitle:"সাধারণ জিজ্ঞাসা",faqBn:"FAQ",
+      faqSub:"ChooseVS-এ ভোট, ফলাফল, ভাষা আর শেয়ার করা নিয়ে যা যা জানা দরকার, সব এখানে।",
+      footAbout:"ChooseVS হলো প্রতিদিনের এটা-না-ওটা খেলার মাঠ — চায়ের আড্ডায়, ক্রিকেট দেখতে দেখতে, গ্রুপ চ্যাটে আমরা যে তর্কগুলো করি, সেগুলোরই জায়গা। একটা পক্ষ বেছে নাও, দেখো ভিড় কোন দিকে, আর লড়াইটা শেয়ার করে তর্কটা ঠিকমতো শুরু করো। সারা বিশ্বে বাংলা ও English — দুই ভাষাতেই পাওয়া যায়।",
+      footPlay:"খেলো",footToday:"আজকের লড়াই",footCompare:"চিরকালের তুলনা",footFaq:"সাধারণ জিজ্ঞাসা",
+      footCompany:"কোম্পানি",footContact:"যোগাযোগ করো",footEditorial:"সম্পাদকীয় নীতি",footAdvertise:"আমাদের সঙ্গে বিজ্ঞাপন দাও",
+      footLegal:"আইনি তথ্য",footPrivacy:"গোপনীয়তা নীতি",footTerms:"শর্তাবলি",footCookies:"কুকি নীতি",footDisclaimer:"দায়মুক্তি",
+      footTagline:"একটা বেছে নাও। দেখো সবাই কী ভাবছে।",
+      searchPh:"লড়াই খুঁজো — যেমন “বিরিয়ানি” বা “messi”",
+      progress0:"তুমি {total}টি লড়াইয়ের মধ্যে {n}টিতে ভোট দিয়েছ",
+      progressAll:"তুমি সব {total}টি লড়াইয়ে ভোট দিয়েছ — চ্যাম্পিয়ন ভোটার!",
+      tapVote:"ভোট দিতে ট্যাপ করো",yourPick:"✓ তোমার পছন্দ",votes:"ভোট",
+      blindNote:"ভোট না দেওয়া পর্যন্ত ফলাফল লুকানো। মনের কথা শোনো!",
+      tallyNote:"শুরুর নমুনা হিসাবের সঙ্গে এই ব্রাউজারের ভোট যোগ করা হয়েছে — এটি এখনো সারা সাইটের লাইভ মোট নয়। ভোট বদলাতে অন্য পাশে ট্যাপ করো।",
+      challenge:"বন্ধুদের চ্যালেঞ্জ করো:",
+      votesSoFar:"এখন পর্যন্ত {n} ভোট",todayChip:"আজকের লড়াই",
+      shareText:"{a} বনাম {b} — কে জিতবে? ChooseVS-এ অন্ধ ভোট দাও:",
+      toastPicked:"তুমি {name} বেছে নিয়েছ — ফলাফল প্রকাশিত!",
+      toastChanged:"ভোট বদলে {name} করা হয়েছে।",
+      toastAlready:"এটাই তো তোমার পছন্দ — {name}!",
+            arenaProgress:"১৫টি ম্যাচের মধ্যে {n}টির সিদ্ধান্ত হয়েছে",
+      round16:"রাউন্ড অব ১৬",qf:"কোয়ার্টার-ফাইনাল",sf:"সেমি-ফাইনাল",final:"ফাইনাল",
+      match:"ম্যাচ",winnerOf:"{round} ম্যাচ {n}-এর বিজয়ী",
+      champion:"চ্যাম্পিয়ন",yourChampion:"তোমার চ্যাম্পিয়ন",
+      championSub:"তোমার অ্যারেনায় সবাইকে হারানো খাবার। তোমার চ্যাম্পিয়নকে বন্ধুদের সঙ্গে শেয়ার করো!",
+      championEmptySub:"উপরের প্রতিটি ম্যাচের সিদ্ধান্ত নাও, তোমার চ্যাম্পিয়ন এখানেই মুকুট পাবে।",
+      toastChampion:"{name} তোমার অ্যারেনা চ্যাম্পিয়ন!",
+      toastReset:"ব্র্যাকেট আবার শুরু — বিজয়ীদের আবার বেছে নাও।",
+      verdict:"রায়:",readMore:"পুরো গাইড পড়ো",readLess:"কম দেখাও",
+      all:"সব",updated:"সর্বশেষ হালনাগাদ: ২১ ডিসেম্বর ২০২৬",
+      backHome:"← লড়াইয়ে ফিরে যাও"
+    }
+  };
+
+  var lang = "en";
+  function t(key, vars){
+    var s = (T[lang] && T[lang][key]) || T.en[key] || key;
+    if(vars){ for(var k in vars){ s = s.split("{"+k+"}").join(vars[k]); } }
+    return s;
+  }
+  function detectLang(){
+    try{
+      var q = new URLSearchParams(window.location.search).get("lang");
+      if(q === "bn" || q === "en") return q;
+    }catch(e){}
+    var langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""]);
+    for(var i=0;i<langs.length;i++){
+      if(String(langs[i]).toLowerCase().indexOf("bn") === 0) return "bn";
+    }
+    try{
+      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+      if(tz === "Asia/Dhaka" || tz === "Asia/Dacca") return "bn";
+    }catch(e){}
+    return "en";
+  }
+
+  /* ================= data ================= */
+  var CATS = {
+    Food:{en:"Food",bn:"খাবার"}, Cricket:{en:"Cricket",bn:"ক্রিকেট"},
+    Bollywood:{en:"Bollywood",bn:"বলিউড"}, Cities:{en:"Cities",bn:"শহর"},
+    Drinks:{en:"Drinks",bn:"পানীয়"}, Football:{en:"Football",bn:"ফুটবল"},
+    Tech:{en:"Tech",bn:"প্রযুক্তি"}, Life:{en:"Life",bn:"জীবন"},
+    Movies:{en:"Movies",bn:"সিনেমা"}, AI:{en:"AI",bn:"এআই"}
+  };
+  var BATTLES = [
+    {id:"biryani-vs-khichuri",cat:"Food",a:{en:"Biryani",bn:"বিরিয়ানি",seed:1480},b:{en:"Khichuri",bn:"খিচুড়ি",seed:1120},
+     lineEn:"Friday lunch royalty vs rainy-day comfort. Choose wisely.",
+     lineBn:"শুক্রবারের দুপুরের রাজকীয় খাবার বনাম বৃষ্টির দিনের আরাম। ভেবে বেছে নাও।",
+     ca:"linear-gradient(150deg,#ff4655,#c81e2e)",cb:"linear-gradient(150deg,#f59e0b,#b45309)"},
+    {id:"shakib-vs-tamim",cat:"Cricket",a:{en:"Shakib",bn:"সাকিব",seed:1690},b:{en:"Tamim",bn:"তামিম",seed:1210},
+     lineEn:"The all-rounder king vs the opening maestro. Bangladesh, decide!",
+     lineBn:"অলরাউন্ডার রাজা বনাম ওপেনিংয়ের জাদুকর। বাংলাদেশ, সিদ্ধান্ত নাও!",
+     ca:"linear-gradient(150deg,#0f9d63,#066e44)",cb:"linear-gradient(150deg,#0ea5a4,#0b6e6d)"},
+    {id:"srk-vs-salman",cat:"Bollywood",a:{en:"SRK",bn:"শাহরুখ",seed:1740},b:{en:"Salman",bn:"সালমান",seed:1330},
+     lineEn:"King Khan's romance vs Bhaijaan's swag. The eternal Bollywood war.",
+     lineBn:"কিং খানের রোমান্স বনাম ভাইজানের স্টাইল। বলিউডের চিরকালের যুদ্ধ।",
+     ca:"linear-gradient(150deg,#7c3aed,#4c1d95)",cb:"linear-gradient(150deg,#db2777,#9d174d)"},
+    {id:"dhaka-vs-chittagong",cat:"Cities",a:{en:"Dhaka",bn:"ঢাকা",seed:1390},b:{en:"Chittagong",bn:"চট্টগ্রাম",seed:1080},
+     lineEn:"The capital's chaos vs the port city's hills and sea breeze.",
+     lineBn:"রাজধানীর ব্যস্ততা বনাম বন্দরনগরীর পাহাড় আর সমুদ্রের হাওয়া।",
+     ca:"linear-gradient(150deg,#2563eb,#1e3a8a)",cb:"linear-gradient(150deg,#0891b2,#155e75)"},
+    {id:"tea-vs-coffee",cat:"Drinks",a:{en:"Tea",bn:"চা",seed:1820},b:{en:"Coffee",bn:"কফি",seed:940},
+     lineEn:"Adda fuel vs morning rocket fuel. What's in your cup?",
+     lineBn:"আড্ডার জ্বালানি বনাম সকালের রকেট ফুয়েল। তোমার কাপে কী আছে?",
+     ca:"linear-gradient(150deg,#d97706,#92400e)",cb:"linear-gradient(150deg,#57534e,#292524)"},
+    {id:"ronaldo-vs-messi",cat:"Football",a:{en:"Ronaldo",bn:"রোনালদো",seed:1560},b:{en:"Messi",bn:"মেসি",seed:1610},
+     lineEn:"CR7 vs the GOAT. Friendships have ended over less.",
+     lineBn:"CR7 বনাম সর্বকালের সেরা। এর চেয়ে ছোট বিষয়েও বন্ধুত্ব ভেঙেছে।",
+     ca:"linear-gradient(150deg,#dc2626,#7f1d1d)",cb:"linear-gradient(150deg,#0284c7,#0c4a6e)"},
+    {id:"iphone-vs-samsung",cat:"Tech",a:{en:"iPhone",bn:"আইফোন",seed:1270},b:{en:"Samsung",bn:"স্যামসাং",seed:1180},
+     lineEn:"The blue-bubble club vs the feature-packed challenger.",
+     lineBn:"নীল বাবলের ক্লাব বনাম ফিচারে ভরপুর চ্যালেঞ্জার।",
+     ca:"linear-gradient(150deg,#334155,#0f172a)",cb:"linear-gradient(150deg,#2b3aef,#141b6e)"},
+    {id:"money-vs-free-time",cat:"Life",a:{en:"Money",bn:"টাকা",seed:1440},b:{en:"Free Time",bn:"অবসর সময়",seed:1090},
+     lineEn:"A fuller wallet or a fuller life? No sitting on the fence.",
+     lineBn:"ভরা মানিব্যাগ, নাকি ভরা জীবন? মাঝখানে বসে থাকা চলবে না।",
+     ca:"linear-gradient(150deg,#16a34a,#14532d)",cb:"linear-gradient(150deg,#f97316,#9a3412)"},
+    {id:"horror-vs-comedy",cat:"Movies",a:{en:"Horror",bn:"হরর",seed:860},b:{en:"Comedy",bn:"কমেডি",seed:1310},
+     lineEn:"Sleepless nights vs belly laughs. Movie night is yours.",
+     lineBn:"নির্ঘুম রাত বনাম পেট ফাটানো হাসি। সিনেমার রাতটা তোমার।",
+     ca:"linear-gradient(150deg,#1e1b4b,#000000)",cb:"linear-gradient(150deg,#facc15,#ca8a04)"},
+    {id:"chatgpt-vs-claude",cat:"AI",a:{en:"ChatGPT",bn:"চ্যাটজিপিটি",seed:1190},b:{en:"Claude",bn:"ক্লড",seed:1020},
+     lineEn:"The AI assistants face off. Which one gets your questions?",
+     lineBn:"এআই সহকারীদের মুখোমুখি লড়াই। তোমার প্রশ্নগুলো কে পাবে?",
+     ca:"linear-gradient(150deg,#10a37f,#065f46)",cb:"linear-gradient(150deg,#d97757,#9a3412)"},
+    {id:"fuchka-vs-chotpoti",cat:"Food",a:{en:"Fuchka",bn:"ফুচকা",seed:1510},b:{en:"Chotpoti",bn:"চটপটি",seed:990},
+     lineEn:"Crispy, tangy, one-bite magic vs the spicy street classic.",
+     lineBn:"মচমচে, টক-ঝাল, এক কামড়ের জাদু বনাম রাস্তার ঝাল ক্লাসিক।",
+     ca:"linear-gradient(150deg,#ea580c,#7c2d12)",cb:"linear-gradient(150deg,#65a30d,#365314)"},
+    {id:"biryani-vs-fuchka",cat:"Food",a:{en:"Biryani",bn:"বিরিয়ানি",seed:1660},b:{en:"Fuchka",bn:"ফুচকা",seed:1240},
+     lineEn:"The heavyweight champion meets the street-food superstar.",
+     lineBn:"হেভিওয়েট চ্যাম্পিয়নের সঙ্গে স্ট্রিট ফুড সুপারস্টারের দেখা।",
+     ca:"linear-gradient(150deg,#ff4655,#9f1239)",cb:"linear-gradient(150deg,#f59e0b,#92400e)"}
+  ];
+  var CATEGORIES = ["All","Food","Cricket","Bollywood","Football","Tech","Life","Movies","AI","Cities","Drinks"];
+  var FOODS = [
+    {en:"Biryani",bn:"বিরিয়ানি"},{en:"Khichuri",bn:"খিচুড়ি"},
+    {en:"Fuchka",bn:"ফুচকা"},{en:"Chotpoti",bn:"চটপটি"},
+    {en:"Kacchi",bn:"কাচ্চি"},{en:"Tehari",bn:"তেহারি"},
+    {en:"Haleem",bn:"হালিম"},{en:"Jhalmuri",bn:"ঝালমুড়ি"},
+    {en:"Singara",bn:"সিঙাড়া"},{en:"Samosa",bn:"সমুচা"},
+    {en:"Panta Bhat",bn:"পান্তা ভাত"},{en:"Bhuna Khichuri",bn:"ভুনা খিচুড়ি"},
+    {en:"Chicken Roast",bn:"চিকেন রোস্ট"},{en:"Beef Rezala",bn:"বিফ রেজালা"},
+    {en:"Fish Curry",bn:"মাছের ঝোল"},{en:"Mishti",bn:"মিষ্টি"}
+  ];
+
+  var COMPARISONS = [
+    {a:{en:"iPhone",bn:"আইফোন"},b:{en:"Samsung",bn:"স্যামসাং"},
+     pointsA:{en:["Smooth, simple software that just works","Years of iOS updates on every model","Best-in-class video recording","Strong resale value"],
+              bn:["মসৃণ, সহজ সফটওয়্যার — ঝামেলা ছাড়াই চলে","প্রতিটি মডেলে বছরের পর বছর iOS আপডেট","সেরা মানের ভিডিও রেকর্ডিং","বিক্রির সময় ভালো দাম পাওয়া যায়"]},
+     pointsB:{en:["Brighter, bolder AMOLED displays","More choice at every price","Zoom cameras that go the distance","Freedom to customise everything"],
+              bn:["উজ্জ্বল, ঝকঝকে AMOLED ডিসপ্লে","প্রতিটি দামে বেশি পছন্দ","দূর পর্যন্ত যাওয়া জুম ক্যামেরা","সবকিছু নিজের মতো সাজানোর স্বাধীনতা"]},
+     verdictEn:"iPhone for simplicity and longevity, Samsung for features and value.",
+     verdictBn:"সহজতা ও দীর্ঘস্থায়িত্বে আইফোন, ফিচার ও দামের মূল্যে স্যামসাং।"},
+    {a:{en:"Tea",bn:"চা"},b:{en:"Coffee",bn:"কফি"},
+     pointsA:{en:["Gentle lift, no jitters","Adda runs on cha, always","Cheap, everywhere, any hour","Kind to your sleep"],
+              bn:["হালকা চাঙ্গা ভাব, কাঁপুনি নেই","আড্ডা চলে চায়ের উপরেই, সবসময়","সস্তা, সব জায়গায়, যেকোনো সময়","ঘুমের প্রতি সদয়"]},
+     pointsB:{en:["Serious caffeine, serious focus","Rich flavour, endless styles","The morning ritual of champions","Great before a workout"],
+              bn:["জোরালো ক্যাফেইন, জোরালো মনোযোগ","সমৃদ্ধ স্বাদ, অসংখ্য ধরন","চ্যাম্পিয়নদের সকালের আচার","ব্যায়ামের আগে দারুণ"]},
+     verdictEn:"Coffee wins the morning, but tea wins the adda — and the day.",
+     verdictBn:"সকালে কফি জেতে, কিন্তু আড্ডা আর পুরো দিনটা জেতে চা।"},
+    {a:{en:"Ronaldo",bn:"রোনালদো"},b:{en:"Messi",bn:"মেসি"},
+     pointsA:{en:["Relentless work ethic and fitness","Aerial power and two-footed finishing","Proved it in three top leagues","Biggest moments, biggest stage"],
+              bn:["অদম্য পরিশ্রম আর ফিটনেস","হেডে শক্তি আর দুই পায়েই ফিনিশিং","তিনটি শীর্ষ লিগে নিজেকে প্রমাণ করেছেন","সবচেয়ে বড় মুহূর্ত, সবচেয়ে বড় মঞ্চ"]},
+     pointsB:{en:["Dribbling like the ball is glued on","Vision and passing of a playmaker","World Cup winner with Argentina","Most Ballon d'Or awards ever"],
+              bn:["বল যেন পায়ে আঠা দিয়ে লাগানো ড্রিবলিং","প্লেমেকারের দৃষ্টি আর পাসিং","আর্জেন্টিনার সঙ্গে বিশ্বকাপ জয়ী","ইতিহাসে সবচেয়ে বেশি ব্যালন ডি'অর"]},
+     verdictEn:"Two all-time greats — your heart already knows. Vote above.",
+     verdictBn:"দুজনেই সর্বকালের সেরা — তোমার মন ইতিমধ্যেই জানে। উপরে ভোট দাও।"},
+    {a:{en:"Biryani",bn:"বিরিয়ানি"},b:{en:"Khichuri",bn:"খিচুড়ি"},
+     pointsA:{en:["Layered rice, saffron and celebration in every bite","The undisputed king of Friday lunch","Works for weddings, offices and midnight cravings","That alu — need we say more?"],
+              bn:["স্তরে স্তরে ভাত, জাফরান আর প্রতিটি কামড়ে উৎসব","শুক্রবারের দুপুরের অবিসংবাদিত রাজা","বিয়ে, অফিস আর মাঝরাতের ক্ষুধা — সবখানেই চলে","সেই আলুটা — আর কিছু বলার দরকার আছে?"]},
+     pointsB:{en:["Rain outside, khichuri inside: pure comfort","One pot, endless variations — bhuna to patla","Gentle on the stomach, kind to the wallet","Ilsha bhaja on the side makes it legendary"],
+              bn:["বাইরে বৃষ্টি, ভিতরে খিচুড়ি: খাঁটি আরাম","এক হাঁড়ি, অসংখ্য ধরন — ভুনা থেকে পাতলা","পেটের জন্য হালকা, পকেটের জন্য সদয়","পাশে ইলিশ ভাজা থাকলে তো কিংবদন্তি"]},
+     verdictEn:"Biryani for the celebration, khichuri for the soul. Rain decides.",
+     verdictBn:"উৎসবের জন্য বিরিয়ানি, মনের জন্য খিচুড়ি। সিদ্ধান্ত নেবে বৃষ্টি।"},
+    {a:{en:"Dhaka",bn:"ঢাকা"},b:{en:"Chittagong",bn:"চট্টগ্রাম"},
+     pointsA:{en:["The capital: jobs, universities, everything happens here","Old Dhaka food that ruins all other food for you","Rickshaws, colour and unstoppable energy","The city that never really sleeps"],
+              bn:["রাজধানী: চাকরি, বিশ্ববিদ্যালয়, সবকিছু এখানেই ঘটে","পুরান ঢাকার খাবার, যার পর অন্য খাবার মন ভরে না","রিকশা, রঙ আর অদম্য শক্তি","যে শহর আসলে কখনো ঘুমায় না"]},
+     pointsB:{en:["Hills on one side, the sea on the other","Mezban and shutki: a food culture of its own","Slower, breezier, easier to breathe","The port that connects Bangladesh to the world"],
+              bn:["এক পাশে পাহাড়, অন্য পাশে সমুদ্র","মেজবান আর শুঁটকি: নিজস্ব এক খাবার সংস্কৃতি","ধীর, হাওয়াদার, নিঃশ্বাস নেওয়া সহজ","যে বন্দর বাংলাদেশকে বিশ্বের সঙ্গে জোড়ে"]},
+     verdictEn:"Dhaka for ambition, Chittagong for peace of mind — and both for food.",
+     verdictBn:"উচ্চাকাঙ্ক্ষার জন্য ঢাকা, মনের শান্তির জন্য চট্টগ্রাম — আর খাবারের জন্য দুটোই।"},
+    {a:{en:"Money",bn:"টাকা"},b:{en:"Free Time",bn:"অবসর সময়"},
+     pointsA:{en:["Security for you and your family","Choices: travel, education, comfort","Freedom from everyday money stress","A safety net when life surprises you"],
+              bn:["তোমার ও পরিবারের নিরাপত্তা","পছন্দের স্বাধীনতা: ভ্রমণ, শিক্ষা, আরাম","রোজকার টাকার দুশ্চিন্তা থেকে মুক্তি","জীবন চমকে দিলে একটা নিরাপত্তা জাল"]},
+     pointsB:{en:["Time with the people you love","Rest, hobbies and a clear head","Memories money cannot buy back","Health that no salary can replace"],
+              bn:["প্রিয় মানুষদের সঙ্গে সময়","বিশ্রাম, শখ আর পরিষ্কার মাথা","যে স্মৃতি টাকা দিয়ে ফেরত কেনা যায় না","স্বাস্থ্য, যার বিকল্প কোনো বেতন নয়"]},
+     verdictEn:"Money buys options; time is where life actually happens. Most of us want a little more of both.",
+     verdictBn:"টাকা পছন্দ কিনে দেয়; জীবন আসলে ঘটে সময়ের মধ্যেই। আমাদের বেশিরভাগেরই দুটোই আরেকটু বেশি চাই।"}
+  ];
+
+  var GUIDES = [
+    {tagEn:"The Science",tagBn:"বিজ্ঞান",
+     titleEn:"Why blind voting beats seeing the score first",
+     titleBn:"স্কোর আগে দেখার চেয়ে অন্ধ ভোট কেন ভালো",
+     introEn:"Show people a result before they choose and something predictable happens: most of them drift toward the winning side. Psychologists call it the bandwagon effect, and it quietly turns a question about your taste into a question about everyone else's.",
+     introBn:"মানুষকে বেছে নেওয়ার আগেই ফলাফল দেখিয়ে দিলে অনুমানযোগ্য একটা ঘটনা ঘটে: বেশিরভাগই জয়ী পক্ষের দিকে ঝুঁকে পড়ে। মনোবিজ্ঞানীরা একে বলেন ব্যান্ডওয়াগন প্রভাব, আর এটি নীরবে তোমার রুচির প্রশ্নকে অন্য সবার রুচির প্রশ্নে বদলে দেয়।",
+     bodyEn:["That is exactly why every ChooseVS battle hides its percentages until after you vote. When the bars are invisible, the only voice in the room is your own. Biryani or khichuri stops being a popularity contest and becomes what it should be: a tiny, honest confession about who you are.","Blind voting also makes the reveal more fun. The moment of truth — did the crowd agree with you, or are you gloriously outnumbered? — is the whole game. If you could peek first, there would be no surprise, no outrage, and nothing worth sending to the group chat.","There is a fairness bonus too. Early voters cannot anchor later ones, so a battle that starts 90–10 in the morning can still swing by the evening. Every vote is cast on equal footing, which is more than most internet polls can say.","So the next time you hover over a battle wondering what everyone else picked, notice that feeling. Then vote anyway. Your gut was right before it knew the score."],
+     bodyBn:["ঠিক এই কারণেই ChooseVS-এর প্রতিটি লড়াই ভোট দেওয়ার আগ পর্যন্ত শতাংশ লুকিয়ে রাখে। বারগুলো অদৃশ্য থাকলে ঘরে একটাই কণ্ঠ থাকে — তোমার নিজের। বিরিয়ানি না খিচুড়ি তখন আর জনপ্রিয়তার প্রতিযোগিতা থাকে না; হয়ে ওঠে যা হওয়া উচিত: তুমি কে, তার একটা ছোট্ট সৎ স্বীকারোক্তি।","অন্ধ ভোট প্রকাশের মুহূর্তটাকেও আরও মজার করে। সত্যের সেই মুহূর্ত — ভিড় কি তোমার সঙ্গে একমত হলো, নাকি তুমি গৌরবের সঙ্গে সংখ্যালঘু? — এটাই পুরো খেলা। আগে উঁকি দিতে পারলে কোনো চমক থাকত না, কোনো ক্ষোভ থাকত না, গ্রুপ চ্যাটে পাঠানোর মতো কিছুই থাকত না।","ন্যায্যতার একটা বোনাসও আছে। আগের ভোটাররা পরের ভোটারদের প্রভাবিত করতে পারে না, তাই সকালে ৯০–১০ দিয়ে শুরু হওয়া লড়াই সন্ধ্যায় উল্টেও যেতে পারে। প্রতিটি ভোট সমান অবস্থান থেকে দেওয়া হয় — ইন্টারনেটের বেশিরভাগ জরিপের চেয়ে এটা বেশি।","তাই পরেরবার যখন কোনো লড়াইয়ের উপর আঙুল রেখে ভাববে বাকিরা কী বেছে নিয়েছে, সেই অনুভূতিটা লক্ষ্য করো। তারপর যেভাবেই হোক ভোট দাও। স্কোর জানার আগেই তোমার মন ঠিক ছিল।"]},
+    {tagEn:"Food Wars",tagBn:"খাবারের যুদ্ধ",
+     titleEn:"Biryani vs khichuri: a short history of a delicious argument",
+     titleBn:"বিরিয়ানি বনাম খিচুড়ি: এক সুস্বাদু তর্কের সংক্ষিপ্ত ইতিহাস",
+     introEn:"Few arguments in Bangladesh can empty a room into two camps faster than this one. On one side, biryani: layered, fragrant, celebratory. On the other, khichuri: humble, steaming, and somehow exactly right when the sky turns grey.",
+     introBn:"বাংলাদেশে খুব কম তর্কই এই তর্কের চেয়ে দ্রুত একটা ঘরকে দুই শিবিরে ভাগ করতে পারে। এক পাশে বিরিয়ানি: স্তরে স্তরে সাজানো, সুগন্ধি, উৎসবের। অন্য পাশে খিচুড়ি: সাধারণ, ধোঁয়া ওঠা, আর আকাশ মেঘলা হলেই যেন ঠিকঠাক মানানসই।",
+     bodyEn:["Biryani arrived in Bengal through Mughal kitchens and never left. In Old Dhaka it became an art form — kacchi with tender mutton and that famous potato, tehari for the everyday hero, morog polao for the gentle-hearted. Biryani is not just lunch; it is an occasion with rice.","Khichuri is older and quieter. Rice and lentils cooked together appear across South Asia for centuries, but Bengal made it emotional: patla khichuri for rainy afternoons and recovery days, bhuna khichuri when guests are coming, and a fried ilsha on the side when life is good.","The genius of the debate is that both sides are right — on different days. Biryani wins the wedding, the Friday feast and the office treat. Khichuri wins the monsoon, the sick day and the homesick evening. The real question is never which is better; it is which one today is.","That is why this battle returns to ChooseVS again and again, and why the food Arena exists. Sixteen contenders enter, but everyone secretly knows the final everyone wants to see. Vote with your heart — and check the weather first."],
+     bodyBn:["বিরিয়ানি বাংলায় এসেছিল মুঘল রান্নাঘর হয়ে, আর কখনো ফিরে যায়নি। পুরান ঢাকায় এটি শিল্পে পরিণত হয়েছে — নরম খাসির মাংস আর সেই বিখ্যাত আলুসহ কাচ্চি, প্রতিদিনের নায়কের জন্য তেহারি, নরম মনের মানুষের জন্য মোরগ পোলাও। বিরিয়ানি শুধু দুপুরের খাবার নয়; এটি ভাতসহ একটি উপলক্ষ।","খিচুড়ি আরও পুরোনো আর আরও শান্ত। চাল-ডাল একসঙ্গে রান্না শতাব্দী ধরে দক্ষিণ এশিয়া জুড়ে আছে, কিন্তু বাংলা একে আবেগে পরিণত করেছে: বৃষ্টির দুপুর আর অসুস্থতার দিনে পাতলা খিচুড়ি, অতিথি এলে ভুনা খিচুড়ি, আর জীবন ভালো চললে পাশে ইলিশ ভাজা।","এই তর্কের প্রতিভা হলো দুই পক্ষই ঠিক — আলাদা আলাদা দিনে। বিয়ে, শুক্রবারের ভোজ আর অফিসের ট্রিটে জেতে বিরিয়ানি। বর্ষা, অসুস্থতার দিন আর বাড়ির কথা মনে পড়া সন্ধ্যায় জেতে খিচুড়ি। আসল প্রশ্ন কখনোই কোনটা ভালো নয়; প্রশ্ন হলো আজকের দিনটা কোনটার।","এই কারণেই এই লড়াই ChooseVS-এ বারবার ফিরে আসে, আর এই কারণেই খাবারের অ্যারেনা আছে। ১৬ জন প্রতিদ্বন্দ্বী ঢোকে, কিন্তু সবাই গোপনে জানে কোন ফাইনালটা সবাই দেখতে চায়। মন দিয়ে ভোট দাও — আর আগে আবহাওয়াটা দেখে নাও।"]},
+    {tagEn:"Playbook",tagBn:"কৌশল",
+     titleEn:"How to win a This-or-That argument (and lose one gracefully)",
+     titleBn:"এটা-না-ওটা তর্কে কীভাবে জিতবে (আর সম্মানের সঙ্গে হারবে)",
+     introEn:"Every group chat has that one friend who treats Ronaldo vs Messi like a court case. This-or-That battles are not really about being right — they are about the story you tell for your side. Here is how to tell it well.",
+     introBn:"প্রতিটি গ্রুপ চ্যাটে সেই একজন বন্ধু থাকে যে রোনালদো বনাম মেসিকে আদালতের মামলার মতো নেয়। এটা-না-ওটা লড়াই আসলে ঠিক হওয়ার বিষয় নয় — এটি তোমার পক্ষের জন্য তুমি যে গল্পটা বলো, তার বিষয়। কীভাবে সেটা ভালো করে বলবে, তা এখানে।",
+     bodyEn:["Rule one: lead with a memory, not a statistic. Nobody was ever converted by a spreadsheet, but 'my grandfather made this khichuri every monsoon' ends arguments and starts better ones. Personal beats numerical, every time.","Rule two: concede something small. Admitting that the other side has one great point makes your big point sound honest instead of desperate. 'Yes, coffee wakes you up faster — but tea is where the adda lives' is a stronger sentence than any shouting.","Rule three: know when the battle is really about identity. Shakib vs Tamim, Dhaka vs Chittagong — these are not debates to win, they are flags to wave. Enjoy the waving, and never make it personal. The friend across the table matters more than the percentage.","And when the result goes against you? Screenshot it, send it back with pride, and demand a rematch tomorrow. On ChooseVS there is always a new battle, and being gloriously outnumbered today is the best setup for tomorrow's comeback."],
+     bodyBn:["নিয়ম এক: পরিসংখ্যান দিয়ে নয়, স্মৃতি দিয়ে শুরু করো। স্প্রেডশিট দিয়ে কেউ কখনো মত বদলায়নি, কিন্তু 'আমার দাদা প্রতি বর্ষায় এই খিচুড়ি রাঁধতেন' — এই বাক্য তর্ক শেষ করে আর আরও ভালো তর্ক শুরু করে। ব্যক্তিগত সবসময় সংখ্যার চেয়ে জেতে।","নিয়ম দুই: ছোট্ট একটা বিষয় মেনে নাও। অন্য পক্ষের একটা ভালো যুক্তি আছে স্বীকার করলে তোমার বড় যুক্তিটা মরিয়া না শুনিয়ে সৎ শোনায়। 'হ্যাঁ, কফি তাড়াতাড়ি ঘুম ভাঙায় — কিন্তু আড্ডা বাস করে চায়ের মধ্যে' — এই বাক্য যেকোনো চিৎকারের চেয়ে শক্তিশালী।","নিয়ম তিন: জানো কখন লড়াইটা আসলে পরিচয়ের। সাকিব বনাম তামিম, ঢাকা বনাম চট্টগ্রাম — এগুলো জেতার তর্ক নয়, ওড়ানোর পতাকা। পতাকা ওড়ানো উপভোগ করো, আর কখনো ব্যক্তিগত করো না। টেবিলের ওপারের বন্ধু শতাংশের চেয়ে বেশি গুরুত্বপূর্ণ।","আর ফলাফল তোমার বিরুদ্ধে গেলে? স্ক্রিনশট নাও, গর্বের সঙ্গে ফেরত পাঠাও, আর কাল রিম্যাচ দাবি করো। ChooseVS-এ সবসময় নতুন লড়াই থাকে, আর আজ গৌরবের সঙ্গে সংখ্যালঘু হওয়াই কালকের প্রত্যাবর্তনের সেরা প্রস্তুতি।"]}
+  ];
+
+  var FAQS = [
+    {qEn:"How does voting work on ChooseVS?",qBn:"ChooseVS-এ ভোট কীভাবে কাজ করে?",
+     aEn:"Tap either side of a battle to vote. Results are deliberately hidden until you vote, so your pick is based on your own taste — not on which side is already winning. After voting, the percentage bars appear instantly, and you can tap the other side at any time to change your vote.",
+     aBn:"ভোট দিতে লড়াইয়ের যেকোনো এক পাশে ট্যাপ করো। তুমি ভোট না দেওয়া পর্যন্ত ফলাফল ইচ্ছা করেই লুকানো থাকে, যাতে তোমার পছন্দ নিজের রুচির উপর ভিত্তি করে হয় — কোন পক্ষ ইতিমধ্যে জিতছে তার উপর নয়। ভোটের পর শতাংশের বার সঙ্গে সঙ্গে দেখা যাবে, আর মত বদলাতে যেকোনো সময় অন্য পাশে ট্যাপ করতে পারো।"},
+    {qEn:"Is ChooseVS free to use?",qBn:"ChooseVS ব্যবহার করা কি ফ্রি?",
+     aEn:"Yes. Every battle, the weekly Battle Arena, all comparisons and guides are completely free, with no account and no sign-up. Just open the site, pick a side, and share the battle with your friends.",
+     aBn:"হ্যাঁ। প্রতিটি লড়াই, সাপ্তাহিক ব্যাটল অ্যারেনা, সব তুলনা আর গাইড সম্পূর্ণ ফ্রি — কোনো অ্যাকাউন্ট বা সাইন-আপ লাগে না। শুধু সাইটটা খোলো, একটা পক্ষ বেছে নাও, আর লড়াইটা বন্ধুদের সঙ্গে শেয়ার করো।"},
+    {qEn:"Why is the site in Bangla for me — and can I switch to English?",qBn:"সাইটটা আমার জন্য বাংলায় কেন — আর আমি কি English-এ বদলাতে পারি?",
+     aEn:"ChooseVS automatically shows Bangla to visitors in Bangladesh and English to visitors in other countries, so people around the world can play in the language that suits them. You can switch at any time with the EN / বাংলা toggle at the top of the page — both versions contain the same battles, arena, guides and pages.",
+     aBn:"ChooseVS বাংলাদেশের দর্শকদের স্বয়ংক্রিয়ভাবে বাংলা আর অন্য দেশের দর্শকদের English দেখায় — যাতে সারা বিশ্বের মানুষ নিজের পছন্দের ভাষায় খেলতে পারে। পেজের উপরের EN / বাংলা টগল দিয়ে যেকোনো সময় বদলাতে পারো — দুই সংস্করণেই একই লড়াই, অ্যারেনা, গাইড আর পেজ আছে।"},
+    {qEn:"What is the Weekly Battle Arena?",qBn:"সাপ্তাহিক ব্যাটল অ্যারেনা কী?",
+     aEn:"The Arena is a single-elimination tournament. This week's edition pits 16 beloved foods against each other: pick a winner in each Round-of-16 match, then carry your favourites through the quarter-finals and semi-finals until one champion remains. Your bracket is saved in your browser, so you can leave and finish it later.",
+     aBn:"অ্যারেনা হলো একবার হারলেই বিদায় — এমন একটি টুর্নামেন্ট। এই সপ্তাহের সংস্করণে প্রিয় ১৬টি খাবার মুখোমুখি: রাউন্ড অব ১৬-এর প্রতিটি ম্যাচে বিজয়ী বেছে নাও, তারপর পছন্দগুলোকে কোয়ার্টার-ফাইনাল ও সেমি-ফাইনাল পেরিয়ে নিয়ে যাও যতক্ষণ না একজন চ্যাম্পিয়ন থাকে। তোমার ব্র্যাকেট ব্রাউজারে সংরক্ষিত থাকে, তাই পরে এসে শেষ করতে পারো।"},
+    {qEn:"Are the vote percentages live totals from all visitors?",qBn:"ভোটের শতাংশ কি সব দর্শকের লাইভ মোট?",
+     aEn:"Not yet, and we say so on every battle card. Tallies start from a sample count and add the votes saved in your own browser, so they show the shape of the debate rather than a live site-wide total. Your picks are stored only in your browser on this device — see our Privacy Policy for details.",
+     aBn:"এখনো নয়, আর প্রতিটি লড়াইয়ের কার্ডে আমরা তা বলেও দিই। হিসাব শুরু হয় একটি নমুনা সংখ্যা থেকে এবং তোমার নিজের ব্রাউজারে সংরক্ষিত ভোট যোগ হয়, তাই এটি সারা সাইটের লাইভ মোটের বদলে তর্কের আকারটা দেখায়। তোমার পছন্দ শুধু এই ডিভাইসের ব্রাউজারেই সংরক্ষিত থাকে — বিস্তারিত জানতে আমাদের গোপনীয়তা নীতি দেখো।"},
+    {qEn:"How do I challenge my friends to a battle?",qBn:"বন্ধুদের লড়াইয়ে চ্যালেঞ্জ করব কীভাবে?",
+     aEn:"Every battle card has WhatsApp and Facebook share buttons. Each battle has its own direct link (for example choosevs.com/#battle=biryani-vs-khichuri), so when a friend opens it, the page jumps straight to that battle and they can vote blind before seeing your side of the argument.",
+     aBn:"প্রতিটি লড়াইয়ের কার্ডে WhatsApp ও Facebook শেয়ার বোতাম আছে। প্রতিটি লড়াইয়ের নিজস্ব সরাসরি লিংক আছে (যেমন choosevs.com/#battle=biryani-vs-khichuri), তাই বন্ধু খুললে পেজ সরাসরি সেই লড়াইয়ে চলে যাবে এবং তোমার পক্ষ দেখার আগেই তারা অন্ধ ভোট দিতে পারবে।"},
+    {qEn:"Can I suggest a new battle?",qBn:"আমি কি নতুন লড়াইয়ের পরামর্শ দিতে পারি?",
+     aEn:"Absolutely — the best battles come from real arguments. Send your idea through the Contact page with the two sides and why people argue about them. If it makes the cut, it could become a future Today's Battle.",
+     aBn:"অবশ্যই — সেরা লড়াইগুলো আসে আসল তর্ক থেকে। যোগাযোগ পেজ দিয়ে তোমার ধারণা পাঠাও: দুই পক্ষ আর মানুষ কেন এ নিয়ে তর্ক করে। বাছাই হলে এটি ভবিষ্যতের কোনো আজকের লড়াই হতে পারে।"}
+  ];
+
+  /* ================= info / legal pages ================= */
+  var PAGES = {
+    about:{
+      navEn:"About Us",navBn:"আমাদের সম্পর্কে",
+      titleEn:"About ChooseVS",titleBn:"ChooseVS সম্পর্কে",
+      introEn:"ChooseVS is a daily This-or-That battle arena built for one simple pleasure: picking a side in the arguments we already have every day — and finding out whether the rest of the world agrees with us.",
+      introBn:"ChooseVS হলো প্রতিদিনের এটা-না-ওটা লড়াইয়ের মাঠ, একটি সহজ আনন্দের জন্য তৈরি: আমরা প্রতিদিন যে তর্কগুলো করি, সেগুলোতে একটা পক্ষ বেছে নেওয়া — আর জানা, বাকি বিশ্ব আমাদের সঙ্গে একমত কিনা।",
+      sectionsEn:[
+        ["What we do","Every day ChooseVS publishes a fresh blind-voting battle: two options, no visible results until you vote. Around that daily battle sits a library of classic face-offs — food, cricket, football, film, technology and life's hardest choices — a weekly 16-contender Battle Arena tournament, side-by-side comparisons with honest verdicts, and guides that explore why these debates matter to us."],
+        ["Why blind voting?","Most internet polls show you the score before you choose, which quietly pushes everyone toward the winning side. We hide the percentages until after you vote so that every pick is your own. The reveal — agreement or glorious disagreement — is the moment worth sharing, and sharing is how battles travel from one group chat to the next."],
+        ["Two languages, one arena","ChooseVS is published in English and Bangla (বাংলা). Visitors in Bangladesh see the Bangla edition automatically; visitors in other countries see English. Both editions carry the same battles, arena, comparisons, guides and policy pages, and the EN / বাংলা toggle at the top of every page switches instantly. Our roots are in Bangladesh's adda culture, but the arguments — tea or coffee, money or free time — belong to everyone, everywhere."],
+        ["Who we are","ChooseVS is an independent entertainment website operated by the ChooseVS team. We are not affiliated with any of the brands, teams, celebrities or products that appear in our battles; names are used for identification and discussion only, in the spirit of friendly debate."],
+        ["Our promise","Free forever, no account required, no dark patterns. We label our vote tallies honestly, we explain how your data is handled in plain language, and we keep the site fast and readable on any phone, anywhere in the world."],
+        ["Get in touch","Battle suggestions, corrections, partnership ideas or kind words — we read everything sent through our Contact page or to "+CONTACT_EMAIL+"."]
+      ],
+      sectionsBn:[
+        ["আমরা কী করি","প্রতিদিন ChooseVS একটি নতুন অন্ধ-ভোটের লড়াই প্রকাশ করে: দুটি বিকল্প, ভোট না দেওয়া পর্যন্ত ফলাফল অদৃশ্য। সেই দৈনিক লড়াইকে ঘিরে আছে চিরকালের মুখোমুখি লড়াইয়ের সংগ্রহ — খাবার, ক্রিকেট, ফুটবল, সিনেমা, প্রযুক্তি আর জীবনের কঠিনতম পছন্দ — সাপ্তাহিক ১৬ প্রতিদ্বন্দ্বীর ব্যাটল অ্যারেনা টুর্নামেন্ট, সৎ রায়সহ পাশাপাশি তুলনা, আর এই তর্কগুলো আমাদের কাছে কেন গুরুত্বপূর্ণ তা নিয়ে গাইড।"],
+        ["অন্ধ ভোট কেন?","ইন্টারনেটের বেশিরভাগ জরিপ বেছে নেওয়ার আগেই স্কোর দেখিয়ে দেয়, যা নীরবে সবাইকে জয়ী পক্ষের দিকে ঠেলে দেয়। আমরা ভোটের আগ পর্যন্ত শতাংশ লুকিয়ে রাখি যাতে প্রতিটি পছন্দ তোমার নিজের হয়। প্রকাশের মুহূর্ত — একমত হওয়া বা গৌরবের দ্বিমত — সেটাই শেয়ার করার মতো মুহূর্ত, আর শেয়ারের মাধ্যমেই লড়াই এক গ্রুপ চ্যাট থেকে আরেকটিতে ছড়িয়ে পড়ে।"],
+        ["দুই ভাষা, এক মাঠ","ChooseVS প্রকাশিত হয় English ও বাংলায়। বাংলাদেশের দর্শকরা স্বয়ংক্রিয়ভাবে বাংলা সংস্করণ দেখে; অন্য দেশের দর্শকরা দেখে English। দুই সংস্করণেই একই লড়াই, অ্যারেনা, তুলনা, গাইড ও নীতিমালার পেজ আছে, আর প্রতিটি পেজের উপরের EN / বাংলা টগল দিয়ে সঙ্গে সঙ্গে বদলানো যায়। আমাদের শিকড় বাংলাদেশের আড্ডা সংস্কৃতিতে, কিন্তু তর্কগুলো — চা না কফি, টাকা না অবসর — সবার, সব জায়গার।"],
+        ["আমরা কারা","ChooseVS একটি স্বাধীন বিনোদন ওয়েবসাইট, ChooseVS দল দ্বারা পরিচালিত। আমাদের লড়াইয়ে আসা কোনো ব্র্যান্ড, দল, তারকা বা পণ্যের সঙ্গে আমাদের কোনো সম্পর্ক নেই; নামগুলো শুধু পরিচিতি ও আলোচনার জন্য, বন্ধুত্বপূর্ণ তর্কের মনোভাব থেকে ব্যবহৃত হয়।"],
+        ["আমাদের প্রতিশ্রুতি","চিরকাল ফ্রি, অ্যাকাউন্ট লাগে না, কোনো প্রতারণামূলক কৌশল নেই। আমরা ভোটের হিসাব সৎভাবে লেবেল করি, তোমার তথ্য কীভাবে ব্যবহৃত হয় তা সহজ ভাষায় বুঝিয়ে বলি, আর সাইটটিকে বিশ্বের যেকোনো জায়গায় যেকোনো ফোনে দ্রুত ও পড়ার উপযোগী রাখি।"],
+        ["যোগাযোগ করো","লড়াইয়ের পরামর্শ, সংশোধন, অংশীদারিত্বের ধারণা বা সদয় কথা — আমাদের যোগাযোগ পেজ বা "+CONTACT_EMAIL+"-এ পাঠানো সবকিছু আমরা পড়ি।"]
+      ]
+    },
+    contact:{
+      navEn:"Contact Us",navBn:"যোগাযোগ",
+      titleEn:"Contact Us",titleBn:"যোগাযোগ করো",
+      introEn:"Questions, battle suggestions, corrections, advertising or press — we would love to hear from you. Choose a topic below and your message will open in your own email app, addressed to our team.",
+      introBn:"প্রশ্ন, লড়াইয়ের পরামর্শ, সংশোধন, বিজ্ঞাপন বা সংবাদমাধ্যম — তোমার কথা শুনতে আমরা আগ্রহী। নিচে একটি বিষয় বেছে নাও, তোমার বার্তা তোমার নিজের ইমেইল অ্যাপে আমাদের দলের ঠিকানায় খুলবে।",
+      sectionsEn:[
+        ["Response time","We are a small team and read every message. Most enquiries receive a reply within 2–3 business days. For advertising and partnership enquiries, please include your company name, target audience and preferred dates so we can respond with accurate information."],
+        ["Suggest a battle","The best ChooseVS battles come from real arguments. Tell us the two sides, the category, and why people cannot agree — if it makes the cut, it could become a future Today's Battle, credited to the community that suggested it."],
+        ["Corrections","Spotted a mistake in a comparison, guide or battle description? Tell us the page and the detail, and we will review and correct it promptly. Accuracy matters to us even when the topic is fuchka."]
+      ],
+      sectionsBn:[
+        ["উত্তর পাওয়ার সময়","আমরা ছোট একটি দল এবং প্রতিটি বার্তা পড়ি। বেশিরভাগ জিজ্ঞাসার উত্তর ২–৩ কর্মদিবসের মধ্যে দেওয়া হয়। বিজ্ঞাপন ও অংশীদারিত্বের ক্ষেত্রে অনুগ্রহ করে কোম্পানির নাম, লক্ষ্য দর্শক ও পছন্দের তারিখ উল্লেখ করো, যাতে সঠিক তথ্য দিয়ে উত্তর দিতে পারি।"],
+        ["লড়াইয়ের পরামর্শ দাও","সেরা ChooseVS লড়াইগুলো আসে আসল তর্ক থেকে। দুই পক্ষ, ক্যাটাগরি আর মানুষ কেন একমত হতে পারে না তা বলো — বাছাই হলে এটি ভবিষ্যতের আজকের লড়াই হতে পারে, পরামর্শ দেওয়া সম্প্রদায়ের কৃতিত্বসহ।"],
+        ["সংশোধন","কোনো তুলনা, গাইড বা লড়াইয়ের বর্ণনায় ভুল দেখেছ? পেজ ও বিবরণটা বলো, আমরা দ্রুত যাচাই করে সংশোধন করব। বিষয় ফুচকা হলেও নির্ভুলতা আমাদের কাছে গুরুত্বপূর্ণ।"]
+      ]
+    },
+    privacy:{
+      navEn:"Privacy Policy",navBn:"গোপনীয়তা নীতি",
+      titleEn:"Privacy Policy",titleBn:"গোপনীয়তা নীতি",
+      introEn:"Your privacy matters to us. This policy explains, in plain language, what information ChooseVS collects, how it is used, and the choices you have. By using choosevs.com you agree to the practices described here.",
+      introBn:"তোমার গোপনীয়তা আমাদের কাছে গুরুত্বপূর্ণ। এই নীতিতে সহজ ভাষায় ব্যাখ্যা করা হয়েছে ChooseVS কী তথ্য সংগ্রহ করে, কীভাবে ব্যবহার করে এবং তোমার কী কী পছন্দ আছে। choosevs.com ব্যবহার করে তুমি এখানে বর্ণিত পদ্ধতিতে সম্মত হচ্ছ।",
+      sectionsEn:[
+        ["Information we collect","ChooseVS does not require an account and does not ask for your name, address or payment details. When you vote in a battle or pick winners in the Arena, your choices are stored locally in your own browser (using local storage) so the site remembers them on your device. We do not receive or store those individual choices on our servers. Like most websites, our hosting and analytics providers may automatically log technical information such as your IP address, browser type, device type, referring page and the pages you visit, in aggregate form."],
+        ["Cookies and similar technologies","We and our partners use cookies and similar technologies to remember preferences (such as language), understand how visitors use the site, and — where advertising is shown — to deliver and measure ads. You can control or delete cookies through your browser settings; the site will still work, though your saved votes and bracket may be forgotten. See our Cookie Policy for full details."],
+        ["Advertising and Google AdSense","ChooseVS may display advertising served by Google AdSense and other advertising partners. Google and its partners use cookies, including the DoubleClick cookie, to serve ads based on your visits to this and other websites. You may opt out of personalised advertising by visiting Google's Ads Settings (adssettings.google.com) and aboutads.info. Third-party vendors' use of advertising cookies enables them to serve ads based on your prior visits to our site and other sites on the Internet."],
+        ["Analytics","We may use privacy-respecting analytics to understand which battles and guides visitors enjoy, in aggregate and anonymised form. This helps us publish better battles; it is not used to identify individual visitors."],
+        ["How we use information","Information is used to operate and improve the site, remember your votes and language on your device, respond to messages you send us, measure audience engagement, and serve and measure advertising. We do not sell your personal information."],
+        ["Third-party links and sharing","Battle cards include share links to WhatsApp and Facebook. When you use them, you leave ChooseVS and the destination's own privacy policy applies. We are not responsible for the privacy practices of external sites."],
+        ["Children's privacy","ChooseVS is a general-audience entertainment site and is not directed at children under 13. We do not knowingly collect personal information from children. If you believe a child has provided us personal information, contact us and we will delete it."],
+        ["Your rights","Depending on where you live (including under the GDPR and similar laws), you may have rights to access, correct or delete personal information held about you, and to object to certain processing. Because votes are stored only in your browser, you can delete them at any time by clearing your browser's site data. For any other request, contact us at "+CONTACT_EMAIL+"."],
+        ["Data security and retention","We take reasonable measures to protect information in our care. Aggregate analytics and server logs are retained only as long as needed for the purposes above. Messages you email us are kept for as long as needed to handle your enquiry."],
+        ["Changes to this policy","We may update this Privacy Policy from time to time. The date at the top of this page shows the latest revision. Continued use of the site after changes means you accept the updated policy."],
+        ["Contact","Questions about this policy? Email us at "+CONTACT_EMAIL+" or use the Contact page."]
+      ],
+      sectionsBn:[
+        ["আমরা কী তথ্য সংগ্রহ করি","ChooseVS-এ অ্যাকাউন্ট লাগে না এবং আমরা তোমার নাম, ঠিকানা বা পেমেন্টের বিবরণ চাই না। তুমি যখন কোনো লড়াইয়ে ভোট দাও বা অ্যারেনায় বিজয়ী বেছে নাও, তোমার পছন্দ তোমার নিজের ব্রাউজারেই (লোকাল স্টোরেজ ব্যবহার করে) সংরক্ষিত থাকে যাতে সাইট তোমার ডিভাইসে সেগুলো মনে রাখতে পারে। সেই ব্যক্তিগত পছন্দগুলো আমরা আমাদের সার্ভারে পাই না বা সংরক্ষণ করি না। বেশিরভাগ ওয়েবসাইটের মতো আমাদের হোস্টিং ও অ্যানালিটিক্স প্রদানকারীরা সমষ্টিগত আকারে IP ঠিকানা, ব্রাউজারের ধরন, ডিভাইসের ধরন, আগের পেজ ও তুমি যে পেজগুলো দেখো — এমন প্রযুক্তিগত তথ্য স্বয়ংক্রিয়ভাবে লগ করতে পারে।"],
+        ["কুকি ও অনুরূপ প্রযুক্তি","আমরা ও আমাদের অংশীদাররা পছন্দ মনে রাখতে (যেমন ভাষা), দর্শকরা সাইট কীভাবে ব্যবহার করে তা বুঝতে এবং — যেখানে বিজ্ঞাপন দেখানো হয় — বিজ্ঞাপন পৌঁছে দিতে ও মাপতে কুকি ও অনুরূপ প্রযুক্তি ব্যবহার করি। ব্রাউজারের সেটিংস দিয়ে কুকি নিয়ন্ত্রণ বা মুছে ফেলতে পারো; সাইট তখনো চলবে, তবে সংরক্ষিত ভোট ও ব্র্যাকেট ভুলে যেতে পারে। বিস্তারিত জানতে আমাদের কুকি নীতি দেখো।"],
+        ["বিজ্ঞাপন ও Google AdSense","ChooseVS Google AdSense ও অন্যান্য বিজ্ঞাপন অংশীদারদের পরিবেশিত বিজ্ঞাপন দেখাতে পারে। Google ও তার অংশীদাররা DoubleClick কুকিসহ কুকি ব্যবহার করে এই ও অন্যান্য ওয়েবসাইটে তোমার ভিজিটের ভিত্তিতে বিজ্ঞাপন দেখায়। Google-এর Ads Settings (adssettings.google.com) ও aboutads.info-তে গিয়ে ব্যক্তিগতকৃত বিজ্ঞাপন থেকে বেরিয়ে আসতে পারো। তৃতীয় পক্ষের বিক্রেতাদের বিজ্ঞাপন কুকির ব্যবহার তাদের আমাদের সাইট ও ইন্টারনেটের অন্যান্য সাইটে তোমার আগের ভিজিটের ভিত্তিতে বিজ্ঞাপন দেখাতে সক্ষম করে।"],
+        ["অ্যানালিটিক্স","দর্শকরা কোন লড়াই ও গাইড উপভোগ করে তা সমষ্টিগত ও বেনামি আকারে বুঝতে আমরা গোপনীয়তা-সম্মানকারী অ্যানালিটিক্স ব্যবহার করতে পারি। এটি আমাদের আরও ভালো লড়াই প্রকাশে সাহায্য করে; ব্যক্তিগত দর্শক শনাক্ত করতে এটি ব্যবহৃত হয় না।"],
+        ["তথ্য কীভাবে ব্যবহার করি","তথ্য ব্যবহার করা হয় সাইট পরিচালনা ও উন্নত করতে, তোমার ডিভাইসে ভোট ও ভাষা মনে রাখতে, তোমার পাঠানো বার্তার উত্তর দিতে, দর্শক সম্পৃক্ততা মাপতে এবং বিজ্ঞাপন পরিবেশন ও মাপতে। আমরা তোমার ব্যক্তিগত তথ্য বিক্রি করি না।"],
+        ["তৃতীয় পক্ষের লিংক ও শেয়ারিং","লড়াইয়ের কার্ডে WhatsApp ও Facebook-এর শেয়ার লিংক আছে। সেগুলো ব্যবহার করলে তুমি ChooseVS ছেড়ে যাও এবং গন্তব্যের নিজস্ব গোপনীয়তা নীতি প্রযোজ্য হয়। বাহ্যিক সাইটের গোপনীয়তা চর্চার জন্য আমরা দায়ী নই।"],
+        ["শিশুদের গোপনীয়তা","ChooseVS সাধারণ দর্শকের বিনোদন সাইট এবং ১৩ বছরের কম বয়সী শিশুদের জন্য নির্দেশিত নয়। আমরা জেনেশুনে শিশুদের ব্যক্তিগত তথ্য সংগ্রহ করি না। কোনো শিশু আমাদের ব্যক্তিগত তথ্য দিয়েছে বলে মনে হলে যোগাযোগ করো, আমরা তা মুছে দেব।"],
+        ["তোমার অধিকার","তুমি কোথায় থাকো তার উপর নির্ভর করে (GDPR ও অনুরূপ আইনসহ) তোমার সম্পর্কে রাখা ব্যক্তিগত তথ্য দেখা, সংশোধন বা মুছে ফেলা এবং নির্দিষ্ট প্রক্রিয়াকরণে আপত্তি জানানোর অধিকার তোমার থাকতে পারে। ভোট শুধু তোমার ব্রাউজারে সংরক্ষিত থাকে বলে ব্রাউজারের সাইট ডেটা মুছে যেকোনো সময় সেগুলো মুছে ফেলতে পারো। অন্য যেকোনো অনুরোধের জন্য "+CONTACT_EMAIL+"-এ যোগাযোগ করো।"],
+        ["তথ্য নিরাপত্তা ও সংরক্ষণ","আমাদের যত্নে থাকা তথ্য রক্ষায় আমরা যুক্তিসঙ্গত ব্যবস্থা নিই। সমষ্টিগত অ্যানালিটিক্স ও সার্ভার লগ শুধু উপরের উদ্দেশ্যের জন্য প্রয়োজনীয় সময় পর্যন্ত রাখা হয়। তোমার ইমেইল করা বার্তা তোমার জিজ্ঞাসা সামলাতে প্রয়োজনীয় সময় পর্যন্ত রাখা হয়।"],
+        ["এই নীতির পরিবর্তন","আমরা সময়ে সময়ে এই গোপনীয়তা নীতি হালনাগাদ করতে পারি। এই পেজের উপরের তারিখ সর্বশেষ সংশোধন দেখায়। পরিবর্তনের পর সাইট ব্যবহার চালিয়ে যাওয়া মানে হালনাগাদ নীতি মেনে নেওয়া।"],
+        ["যোগাযোগ","এই নীতি নিয়ে প্রশ্ন? "+CONTACT_EMAIL+"-এ ইমেইল করো বা যোগাযোগ পেজ ব্যবহার করো।"]
+      ]
+    },
+    terms:{
+      navEn:"Terms & Conditions",navBn:"শর্তাবলি",
+      titleEn:"Terms & Conditions",titleBn:"শর্তাবলি",
+      introEn:"Welcome to ChooseVS. By accessing or using choosevs.com you agree to these Terms & Conditions. If you do not agree, please do not use the site.",
+      introBn:"ChooseVS-এ স্বাগতম। choosevs.com ব্যবহার করে তুমি এই শর্তাবলিতে সম্মত হচ্ছ। সম্মত না হলে অনুগ্রহ করে সাইটটি ব্যবহার করো না।",
+      sectionsEn:[
+        ["The service","ChooseVS provides free entertainment content: daily This-or-That voting battles, a weekly tournament arena, comparisons, guides and related features. No account is required. We may add, change or remove features, battles or content at any time without notice."],
+        ["Entertainment only","Battles, percentages, comparisons and verdicts are provided for entertainment and general discussion. Vote tallies begin from a sample count and include votes saved in your browser; they are not scientific polls and must not be presented as representative public opinion. Nothing on this site is professional, financial, medical or legal advice."],
+        ["Acceptable use","You agree not to misuse the site: no attempting to disrupt or overload the service, no automated scraping or vote manipulation, no impersonation, and no use that violates applicable law. We may restrict access for behaviour that harms the site or other visitors."],
+        ["Intellectual property","The ChooseVS name, logo, design, original text, guides and battle presentation are owned by ChooseVS and protected by copyright and trademark law. You may share links to battles freely. You may not copy, republish or commercially exploit substantial parts of the site without written permission. Brand, team and celebrity names appearing in battles belong to their respective owners and are used for identification and commentary only; no endorsement is implied."],
+        ["User suggestions","If you send us a battle idea or other suggestion, you grant us a non-exclusive, royalty-free right to use it in our content. Please only send ideas you have the right to share."],
+        ["Advertising and third parties","The site may display third-party advertising and links (including share links to WhatsApp and Facebook). We do not control third-party content, products or privacy practices, and your dealings with advertisers are solely between you and them."],
+        ["Availability and disclaimer of warranties","The site is provided “as is” and “as available” without warranties of any kind, express or implied, including fitness for a particular purpose and non-infringement. We do not guarantee uninterrupted or error-free operation, though we work hard to keep ChooseVS fast and reliable worldwide."],
+        ["Limitation of liability","To the maximum extent permitted by law, ChooseVS and its team will not be liable for indirect, incidental or consequential damages arising from your use of, or inability to use, the site. Nothing in these terms limits liability that cannot be limited by law."],
+        ["Changes to these terms","We may update these Terms & Conditions from time to time. The date at the top of this page shows the latest revision, and continued use of the site means you accept the updated terms."],
+        ["Governing law and contact","These terms are governed by the laws of Bangladesh, without regard to conflict-of-law principles, and disputes will be subject to the courts of Bangladesh — without limiting any consumer rights you may have where you live. Questions: "+CONTACT_EMAIL+"."]
+      ],
+      sectionsBn:[
+        ["সেবা","ChooseVS ফ্রি বিনোদন কনটেন্ট দেয়: প্রতিদিনের এটা-না-ওটা ভোটের লড়াই, সাপ্তাহিক টুর্নামেন্ট অ্যারেনা, তুলনা, গাইড ও সংশ্লিষ্ট ফিচার। অ্যাকাউন্ট লাগে না। আমরা যেকোনো সময় নোটিশ ছাড়াই ফিচার, লড়াই বা কনটেন্ট যোগ, পরিবর্তন বা সরিয়ে ফেলতে পারি।"],
+        ["শুধু বিনোদনের জন্য","লড়াই, শতাংশ, তুলনা ও রায় বিনোদন ও সাধারণ আলোচনার জন্য দেওয়া হয়। ভোটের হিসাব নমুনা সংখ্যা থেকে শুরু হয় এবং তোমার ব্রাউজারে সংরক্ষিত ভোট অন্তর্ভুক্ত করে; এগুলো বৈজ্ঞানিক জরিপ নয় এবং প্রতিনিধিত্বমূলক জনমত হিসেবে উপস্থাপন করা যাবে না। এই সাইটের কোনো কিছুই পেশাদার, আর্থিক, চিকিৎসা বা আইনি পরামর্শ নয়।"],
+        ["গ্রহণযোগ্য ব্যবহার","তুমি সাইটের অপব্যবহার না করতে সম্মত হচ্ছ: সেবা ব্যাহত বা অতিরিক্ত ভার দেওয়ার চেষ্টা নয়, স্বয়ংক্রিয় স্ক্র্যাপিং বা ভোট কারসাজি নয়, ছদ্মবেশ নয় এবং প্রযোজ্য আইন লঙ্ঘন করে এমন ব্যবহার নয়। সাইট বা অন্য দর্শকদের ক্ষতি করে এমন আচরণের জন্য আমরা প্রবেশ সীমিত করতে পারি।"],
+        ["মেধাস্বত্ব","ChooseVS নাম, লোগো, ডিজাইন, মৌলিক লেখা, গাইড ও লড়াইয়ের উপস্থাপনা ChooseVS-এর মালিকানাধীন এবং কপিরাইট ও ট্রেডমার্ক আইনে সুরক্ষিত। লড়াইয়ের লিংক তুমি স্বাধীনভাবে শেয়ার করতে পারো। লিখিত অনুমতি ছাড়া সাইটের উল্লেখযোগ্য অংশ কপি, পুনঃপ্রকাশ বা বাণিজ্যিকভাবে ব্যবহার করতে পারবে না। লড়াইয়ে আসা ব্র্যান্ড, দল ও তারকার নাম তাদের নিজ নিজ মালিকের এবং শুধু পরিচিতি ও মন্তব্যের জন্য ব্যবহৃত; কোনো সমর্থন বোঝানো হয় না।"],
+        ["ব্যবহারকারীর পরামর্শ","তুমি আমাদের লড়াইয়ের ধারণা বা অন্য পরামর্শ পাঠালে, আমাদের কনটেন্টে তা ব্যবহারের অ-একচেটিয়া, রয়্যালটি-মুক্ত অধিকার আমাদের দিচ্ছ। অনুগ্রহ করে শুধু সেই ধারণাই পাঠাও যা শেয়ার করার অধিকার তোমার আছে।"],
+        ["বিজ্ঞাপন ও তৃতীয় পক্ষ","সাইটে তৃতীয় পক্ষের বিজ্ঞাপন ও লিংক (WhatsApp ও Facebook-এর শেয়ার লিংকসহ) দেখানো হতে পারে। তৃতীয় পক্ষের কনটেন্ট, পণ্য বা গোপনীয়তা চর্চা আমরা নিয়ন্ত্রণ করি না, এবং বিজ্ঞাপনদাতাদের সঙ্গে তোমার লেনদেন সম্পূর্ণ তোমার ও তাদের মধ্যে।"],
+        ["প্রাপ্যতা ও ওয়ারেন্টি অস্বীকার","সাইটটি “যেমন আছে” ও “যেমন পাওয়া যায়” ভিত্তিতে, কোনো ধরনের ওয়ারেন্টি ছাড়াই দেওয়া হয় — প্রকাশ্য বা অন্তর্নিহিত, নির্দিষ্ট উদ্দেশ্যে উপযোগিতা ও অনুলঙ্ঘনসহ। আমরা নিরবচ্ছিন্ন বা ত্রুটিমুক্ত কার্যক্রমের গ্যারান্টি দিই না, যদিও ChooseVS-কে বিশ্বজুড়ে দ্রুত ও নির্ভরযোগ্য রাখতে আমরা কঠোর পরিশ্রম করি।"],
+        ["দায়বদ্ধতার সীমা","আইনে অনুমোদিত সর্বোচ্চ মাত্রায়, সাইট ব্যবহার বা ব্যবহার করতে না পারা থেকে উদ্ভূত পরোক্ষ, আনুষঙ্গিক বা পরিণতিগত ক্ষতির জন্য ChooseVS ও তার দল দায়ী থাকবে না। এই শর্তাবলির কোনো কিছুই আইনে সীমিত করা যায় না এমন দায়বদ্ধতা সীমিত করে না।"],
+        ["এই শর্তের পরিবর্তন","আমরা সময়ে সময়ে এই শর্তাবলি হালনাগাদ করতে পারি। এই পেজের উপরের তারিখ সর্বশেষ সংশোধন দেখায়, এবং সাইট ব্যবহার চালিয়ে যাওয়া মানে হালনাগাদ শর্ত মেনে নেওয়া।"],
+        ["প্রযোজ্য আইন ও যোগাযোগ","এই শর্তাবলি বাংলাদেশের আইনে পরিচালিত হবে, আইন-সংঘাত নীতি বিবেচনা ছাড়াই, এবং বিরোধ বাংলাদেশের আদালতের অধীন হবে — তুমি যেখানে থাকো সেখানে তোমার ভোক্তা অধিকার সীমিত না করে। প্রশ্ন: "+CONTACT_EMAIL+"।"]
+      ]
+    },
+    cookies:{
+      navEn:"Cookie Policy",navBn:"কুকি নীতি",
+      titleEn:"Cookie Policy",titleBn:"কুকি নীতি",
+      introEn:"This Cookie Policy explains how ChooseVS uses cookies and similar technologies, and how you can control them.",
+      introBn:"এই কুকি নীতিতে ব্যাখ্যা করা হয়েছে ChooseVS কীভাবে কুকি ও অনুরূপ প্রযুক্তি ব্যবহার করে এবং তুমি কীভাবে সেগুলো নিয়ন্ত্রণ করতে পারো।",
+      sectionsEn:[
+        ["What are cookies?","Cookies are small text files stored on your device by websites you visit. Similar technologies include local storage, which ChooseVS uses to remember your votes, arena bracket and language preference on your own device."],
+        ["How we use them","Essential storage remembers your battle votes, arena picks and chosen language so the site works as expected. Analytics cookies help us understand, in aggregate, which battles and guides visitors enjoy. Advertising cookies, including those set by Google AdSense and its partners, are used to serve and measure ads and, where permitted, to personalise them based on your visits to this and other sites."],
+        ["Third-party cookies","Google and other advertising or analytics partners may set their own cookies when you visit ChooseVS. Their use of those cookies is governed by their own privacy policies. You can opt out of personalised Google advertising at adssettings.google.com and learn more at aboutads.info."],
+        ["Managing cookies","Most browsers let you block or delete cookies and clear site data in their settings. Doing so will not stop you playing, but your saved votes, bracket and language choice on that device will be forgotten."],
+        ["Updates and contact","We may update this policy as our use of cookies evolves; the date at the top of this page shows the latest version. Questions: "+CONTACT_EMAIL+"."]
+      ],
+      sectionsBn:[
+        ["কুকি কী?","কুকি হলো ছোট টেক্সট ফাইল যা তুমি যে ওয়েবসাইট দেখো সেগুলো তোমার ডিভাইসে সংরক্ষণ করে। অনুরূপ প্রযুক্তির মধ্যে আছে লোকাল স্টোরেজ, যা ChooseVS তোমার নিজের ডিভাইসে ভোট, অ্যারেনা ব্র্যাকেট ও ভাষার পছন্দ মনে রাখতে ব্যবহার করে।"],
+        ["আমরা কীভাবে ব্যবহার করি","অপরিহার্য স্টোরেজ তোমার লড়াইয়ের ভোট, অ্যারেনার পছন্দ ও বেছে নেওয়া ভাষা মনে রাখে যাতে সাইট প্রত্যাশামতো কাজ করে। অ্যানালিটিক্স কুকি সমষ্টিগতভাবে বুঝতে সাহায্য করে দর্শকরা কোন লড়াই ও গাইড উপভোগ করে। Google AdSense ও তার অংশীদারদের বসানো কুকিসহ বিজ্ঞাপন কুকি বিজ্ঞাপন পরিবেশন ও মাপতে এবং, যেখানে অনুমোদিত, এই ও অন্যান্য সাইটে তোমার ভিজিটের ভিত্তিতে সেগুলো ব্যক্তিগতকৃত করতে ব্যবহৃত হয়।"],
+        ["তৃতীয় পক্ষের কুকি","তুমি ChooseVS দেখলে Google ও অন্যান্য বিজ্ঞাপন বা অ্যানালিটিক্স অংশীদাররা নিজেদের কুকি বসাতে পারে। সেই কুকির ব্যবহার তাদের নিজস্ব গোপনীয়তা নীতিতে পরিচালিত হয়। adssettings.google.com-এ ব্যক্তিগতকৃত Google বিজ্ঞাপন থেকে বেরিয়ে আসতে পারো এবং aboutads.info-তে আরও জানতে পারো।"],
+        ["কুকি পরিচালনা","বেশিরভাগ ব্রাউজার সেটিংসে কুকি ব্লক বা মুছে ফেলা এবং সাইট ডেটা পরিষ্কার করার সুযোগ দেয়। তা করলে খেলা বন্ধ হবে না, তবে সেই ডিভাইসে সংরক্ষিত ভোট, ব্র্যাকেট ও ভাষার পছন্দ ভুলে যাওয়া হবে।"],
+        ["হালনাগাদ ও যোগাযোগ","কুকির ব্যবহার বদলালে আমরা এই নীতি হালনাগাদ করতে পারি; এই পেজের উপরের তারিখ সর্বশেষ সংস্করণ দেখায়। প্রশ্ন: "+CONTACT_EMAIL+"।"]
+      ]
+    },
+    disclaimer:{
+      navEn:"Disclaimer",navBn:"দায়মুক্তি",
+      titleEn:"Disclaimer",titleBn:"দায়মুক্তি",
+      introEn:"The information on ChooseVS is provided for entertainment and general discussion. Please read this disclaimer carefully.",
+      introBn:"ChooseVS-এর তথ্য বিনোদন ও সাধারণ আলোচনার জন্য দেওয়া হয়। অনুগ্রহ করে এই দায়মুক্তি মনোযোগ দিয়ে পড়ো।",
+      sectionsEn:[
+        ["Entertainment content","Battles, vote percentages, comparisons, verdicts and guides are light-hearted editorial content. Percentages begin from a sample tally and include votes saved in your browser; they are not scientific surveys and do not represent the views of any population."],
+        ["No professional advice","Nothing on ChooseVS constitutes financial, medical, legal, nutritional or other professional advice. Comparisons such as Money vs Free Time or Tea vs Coffee are discussion starters, not recommendations. Always consult a qualified professional for decisions that matter."],
+        ["Names and trademarks","Brand, team, product and celebrity names appear for identification, commentary and friendly debate only. ChooseVS is not affiliated with, sponsored by or endorsed by any of them, and all trademarks belong to their respective owners."],
+        ["External links","Share buttons and other links may take you to external sites such as WhatsApp and Facebook. We do not control and are not responsible for their content, availability or privacy practices."],
+        ["Accuracy","We work to keep comparisons and guides accurate and fair, and we welcome corrections via the Contact page. However, we make no guarantee that all content is complete, current or error-free, and we may update content at any time."]
+      ],
+      sectionsBn:[
+        ["বিনোদন কনটেন্ট","লড়াই, ভোটের শতাংশ, তুলনা, রায় ও গাইড হালকা মেজাজের সম্পাদকীয় কনটেন্ট। শতাংশ নমুনা হিসাব থেকে শুরু হয় এবং তোমার ব্রাউজারে সংরক্ষিত ভোট অন্তর্ভুক্ত করে; এগুলো বৈজ্ঞানিক জরিপ নয় এবং কোনো জনগোষ্ঠীর মতামত প্রতিনিধিত্ব করে না।"],
+        ["পেশাদার পরামর্শ নয়","ChooseVS-এর কোনো কিছুই আর্থিক, চিকিৎসা, আইনি, পুষ্টি বা অন্য পেশাদার পরামর্শ নয়। টাকা বনাম অবসর সময় বা চা বনাম কফির মতো তুলনা আলোচনার সূত্রপাত, সুপারিশ নয়। গুরুত্বপূর্ণ সিদ্ধান্তের জন্য সবসময় যোগ্য পেশাদারের পরামর্শ নাও।"],
+        ["নাম ও ট্রেডমার্ক","ব্র্যান্ড, দল, পণ্য ও তারকার নাম শুধু পরিচিতি, মন্তব্য ও বন্ধুত্বপূর্ণ তর্কের জন্য আসে। ChooseVS তাদের কারো সঙ্গে সম্পর্কিত, পৃষ্ঠপোষকতাপ্রাপ্ত বা সমর্থিত নয়, এবং সব ট্রেডমার্ক নিজ নিজ মালিকের।"],
+        ["বাহ্যিক লিংক","শেয়ার বোতাম ও অন্যান্য লিংক তোমাকে WhatsApp ও Facebook-এর মতো বাহ্যিক সাইটে নিয়ে যেতে পারে। তাদের কনটেন্ট, প্রাপ্যতা বা গোপনীয়তা চর্চা আমরা নিয়ন্ত্রণ করি না এবং তার জন্য দায়ী নই।"],
+        ["নির্ভুলতা","আমরা তুলনা ও গাইড নির্ভুল ও ন্যায্য রাখতে কাজ করি এবং যোগাযোগ পেজের মাধ্যমে সংশোধনকে স্বাগত জানাই। তবে সব কনটেন্ট সম্পূর্ণ, হালনাগাদ বা ত্রুটিমুক্ত হওয়ার গ্যারান্টি আমরা দিই না, এবং যেকোনো সময় কনটেন্ট হালনাগাদ করতে পারি।"]
+      ]
+    },
+    editorial:{
+      navEn:"Editorial Policy",navBn:"সম্পাদকীয় নীতি",
+      titleEn:"Editorial Policy",titleBn:"সম্পাদকীয় নীতি",
+      introEn:"ChooseVS battles are meant to start friendly arguments, not settle them. This policy explains how we choose battles, write comparisons and keep the arena fair.",
+      introBn:"ChooseVS-এর লড়াই বন্ধুত্বপূর্ণ তর্ক শুরু করার জন্য, মীমাংসা করার জন্য নয়। এই নীতিতে ব্যাখ্যা করা হয়েছে আমরা কীভাবে লড়াই বেছে নিই, তুলনা লিখি এবং মাঠ ন্যায্য রাখি।",
+      sectionsEn:[
+        ["How battles are chosen","We pick face-offs people genuinely argue about — in addas, offices, classrooms and group chats — across food, sport, film, technology and everyday life. Both sides must have a real, defensible case; one-sided battles are rejected. We avoid topics that target protected groups, spread misinformation, or depend on tragedy or private individuals."],
+        ["Fairness and blind voting","Results are hidden until a visitor votes, so early voters cannot anchor later ones. Tallies are labelled honestly as a sample starting count plus votes saved in the visitor's browser until live site-wide counting is available. We never fabricate a result to favour a side."],
+        ["Comparisons and verdicts","Comparison points are written to be fair to both sides, checked against generally known facts, and separated from the verdict, which is clearly editorial opinion. Where a claim could mislead — prices, records, health effects — we keep it general or leave it out."],
+        ["Independence","Advertisers and partners do not choose battles, influence percentages or approve verdicts. Sponsored content, if ever published, will be clearly labelled. Brand and celebrity names are used for identification and commentary only."],
+        ["Corrections","If we get something wrong, we fix it. Send corrections through the Contact page with the page and detail; substantive corrections are made promptly and, where appropriate, noted on the page."]
+      ],
+      sectionsBn:[
+        ["লড়াই কীভাবে বেছে নেওয়া হয়","আমরা সেই মুখোমুখি লড়াইগুলো বেছে নিই যা নিয়ে মানুষ সত্যিই তর্ক করে — আড্ডায়, অফিসে, ক্লাসরুমে আর গ্রুপ চ্যাটে — খাবার, খেলাধুলা, সিনেমা, প্রযুক্তি ও প্রতিদিনের জীবন জুড়ে। দুই পক্ষেরই বাস্তব, সমর্থনযোগ্য যুক্তি থাকতে হবে; একপেশে লড়াই বাতিল করা হয়। সুরক্ষিত গোষ্ঠীকে লক্ষ্য করে, ভুল তথ্য ছড়ায়, বা ট্র্যাজেডি কিংবা ব্যক্তিগত মানুষের উপর নির্ভর করে — এমন বিষয় আমরা এড়িয়ে চলি।"],
+        ["ন্যায্যতা ও অন্ধ ভোট","দর্শক ভোট না দেওয়া পর্যন্ত ফলাফল লুকানো থাকে, যাতে আগের ভোটাররা পরেরদের প্রভাবিত করতে না পারে। লাইভ সারা-সাইটের গণনা না আসা পর্যন্ত হিসাব সৎভাবে নমুনা শুরুর সংখ্যা ও দর্শকের ব্রাউজারে সংরক্ষিত ভোট হিসেবে লেবেল করা হয়। কোনো পক্ষের পক্ষে ফলাফল আমরা কখনো বানাই না।"],
+        ["তুলনা ও রায়","তুলনার যুক্তিগুলো দুই পক্ষের প্রতি ন্যায্য করে লেখা হয়, সাধারণভাবে জানা তথ্যের সঙ্গে মিলিয়ে দেখা হয় এবং রায় থেকে আলাদা রাখা হয় — রায় স্পষ্টতই সম্পাদকীয় মতামত। যেখানে কোনো দাবি বিভ্রান্ত করতে পারে — দাম, রেকর্ড, স্বাস্থ্যের প্রভাব — সেখানে আমরা তা সাধারণ রাখি বা বাদ দিই।"],
+        ["স্বাধীনতা","বিজ্ঞাপনদাতা ও অংশীদাররা লড়াই বেছে নেয় না, শতাংশ প্রভাবিত করে না বা রায় অনুমোদন করে না। পৃষ্ঠপোষকতাপ্রাপ্ত কনটেন্ট কখনো প্রকাশিত হলে স্পষ্টভাবে লেবেল করা হবে। ব্র্যান্ড ও তারকার নাম শুধু পরিচিতি ও মন্তব্যের জন্য ব্যবহৃত হয়।"],
+        ["সংশোধন","আমরা কিছু ভুল করলে তা ঠিক করি। পেজ ও বিবরণসহ যোগাযোগ পেজ দিয়ে সংশোধন পাঠাও; গুরুত্বপূর্ণ সংশোধন দ্রুত করা হয় এবং, যেখানে উপযুক্ত, পেজে উল্লেখ করা হয়।"]
+      ]
+    },
+    advertise:{
+      navEn:"Advertise With Us",navBn:"বিজ্ঞাপন দাও",
+      titleEn:"Advertise With Us",titleBn:"আমাদের সঙ্গে বিজ্ঞাপন দাও",
+      introEn:"ChooseVS reaches an engaged, debate-loving audience in Bangladesh and around the world, in Bangla and English. If your brand wants to be part of the argument, we would love to talk.",
+      introBn:"ChooseVS বাংলাদেশ ও সারা বিশ্বে, বাংলা ও English-এ, সম্পৃক্ত ও তর্কপ্রিয় দর্শকের কাছে পৌঁছায়। তোমার ব্র্যান্ড যদি তর্কের অংশ হতে চায়, আমরা কথা বলতে আগ্রহী।",
+      sectionsEn:[
+        ["Why ChooseVS","Our visitors do not just scroll — they vote, reveal, argue and share. Battles travel through WhatsApp and Facebook group chats, carrying the ChooseVS experience to new audiences every day. Content spans food, cricket, football, film, technology and lifestyle, in two languages, on a fast mobile-first site."],
+        ["Ways to work with us","Options include display advertising through our advertising partners, sponsored battles clearly labelled as sponsored, and category partnerships around the weekly Battle Arena. Editorial independence is absolute: advertisers never influence vote percentages or verdicts."],
+        ["Get in touch","Email "+CONTACT_EMAIL+" with your company, target audience, preferred dates and budget range, and we will reply with current options and audience information within 2–3 business days."]
+      ],
+      sectionsBn:[
+        ["কেন ChooseVS","আমাদের দর্শকরা শুধু স্ক্রল করে না — তারা ভোট দেয়, ফলাফল দেখে, তর্ক করে আর শেয়ার করে। লড়াই WhatsApp ও Facebook গ্রুপ চ্যাটের মধ্য দিয়ে ছড়িয়ে পড়ে, প্রতিদিন ChooseVS অভিজ্ঞতাকে নতুন দর্শকের কাছে নিয়ে যায়। কনটেন্ট খাবার, ক্রিকেট, ফুটবল, সিনেমা, প্রযুক্তি ও জীবনধারা জুড়ে, দুই ভাষায়, দ্রুত মোবাইল-প্রথম সাইটে।"],
+        ["আমাদের সঙ্গে কাজের উপায়","বিকল্পের মধ্যে আছে আমাদের বিজ্ঞাপন অংশীদারদের মাধ্যমে ডিসপ্লে বিজ্ঞাপন, স্পষ্টভাবে পৃষ্ঠপোষকতাপ্রাপ্ত হিসেবে লেবেল করা স্পনসরড লড়াই এবং সাপ্তাহিক ব্যাটল অ্যারেনা ঘিরে ক্যাটাগরি অংশীদারিত্ব। সম্পাদকীয় স্বাধীনতা সম্পূর্ণ: বিজ্ঞাপনদাতারা কখনো ভোটের শতাংশ বা রায় প্রভাবিত করে না।"],
+        ["যোগাযোগ করো","তোমার কোম্পানি, লক্ষ্য দর্শক, পছন্দের তারিখ ও বাজেটের পরিসরসহ "+CONTACT_EMAIL+"-এ ইমেইল করো, আমরা ২–৩ কর্মদিবসের মধ্যে বর্তমান বিকল্প ও দর্শক তথ্যসহ উত্তর দেব।"]
+      ]
+    }
+  };
+  var PAGE_ORDER = ["about","contact","privacy","terms","cookies","disclaimer","editorial","advertise"];
+
+  /* ================= storage (browser only, as before) ================= */
+  function load(key, fallback){
+    try{ var raw = window.localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
+    catch(e){ return fallback; }
+  }
+  function save(key, value){
+    try{ window.localStorage.setItem(key, JSON.stringify(value)); }catch(e){}
+  }
+  var votes = load("choosevs_votes_v1", {});
+  var arenaPicks = load("choosevs_arena_v1", {});
+
+  /* ================= helpers ================= */
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function bnNum(n){
+    if(lang !== "bn") return String(n);
+    return String(n).replace(/[0-9]/g, function(d){ return "০১২৩৪৫৬৭৮৯"[+d]; });
+  }
+  function approx(n){
+    var s;
+    if(n >= 1000){ var v = Math.round(n/100)/10; s = "~" + (v % 1 === 0 ? v.toFixed(0) : v.toFixed(1)) + "k"; }
+    else s = "~" + Math.round(n/10)*10;
+    return lang === "bn" ? s.replace(/[0-9]/g, function(d){ return "০১২৩৪৫৬৭৮৯"[+d]; }) : s;
+  }
+  var toastTimer = null;
+  function toast(msg){
+    var el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function(){ el.classList.remove("show"); }, 2600);
+  }
+  function battleById(id){
+    for(var i=0;i<BATTLES.length;i++){ if(BATTLES[i].id === id) return BATTLES[i]; }
+    return null;
+  }
+  function battleUrl(b){ return SITE + "?lang=" + lang + "#battle=" + b.id; }
+  function nameOf(opt){ return lang === "bn" ? opt.bn : opt.en; }
+  function altOf(opt){ return lang === "bn" ? opt.en : opt.bn; }
+
+  var WA_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>';
+  var FB_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.3-1.5 1.6-1.5h1.6V4.6c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.4H7.8V14h2.7v8h3Z"/></svg>';
+  var LOCK_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+
+  /* ================= battles ================= */
+  var todayIndex = Math.floor(Date.now() / 86400000) % BATTLES.length;
+  var todayBattle = BATTLES[todayIndex];
+
+  function sideHtml(b, which){
+    var opt = b[which];
+    var myVote = votes[b.id];
+    var voted = !!myVote;
+    var countA = b.a.seed + (myVote === "a" ? 1 : 0);
+    var countB = b.b.seed + (myVote === "b" ? 1 : 0);
+    var total = countA + countB;
+    var mine = myVote === which;
+    var count = which === "a" ? countA : countB;
+    var pct = Math.round(count / total * 100);
+    var isLoser = voted && pct < 50;
+    var bg = which === "a" ? b.ca : b.cb;
+    var html = '<button type="button" class="side' + (isLoser ? " loser" : "") + '" data-vote="' + b.id + '" data-side="' + which + '"'
+      + ' style="background:' + bg + '" aria-pressed="' + (mine ? "true" : "false") + '"'
+      + ' aria-label="' + esc(nameOf(opt)) + '">';
+    if(mine) html += '<span class="your-pick">' + esc(t("yourPick")) + '</span>';
+    html += '<span class="main-name">' + esc(nameOf(opt)) + '</span>';
+    html += '<span class="alt-name">' + esc(altOf(opt)) + '</span>';
+    if(voted){
+      html += '<span class="pct">' + bnNum(pct) + '%</span>';
+      html += '<span class="votes-approx">' + approx(count) + ' ' + esc(t("votes")) + '</span>';
+    }else{
+      html += '<span class="tap-hint">' + esc(t("tapVote")) + '</span>';
+    }
+    html += '</button>';
+    return html;
+  }
+
+  function battleHtml(b, large){
+    var myVote = votes[b.id];
+    var voted = !!myVote;
+    var countA = b.a.seed + (myVote === "a" ? 1 : 0);
+    var countB = b.b.seed + (myVote === "b" ? 1 : 0);
+    var total = countA + countB;
+    var pctA = Math.round(countA / total * 100);
+    var isToday = b.id === todayBattle.id;
+    var shareText = t("shareText", {a:nameOf(b.a), b:nameOf(b.b)});
+    var url = battleUrl(b);
+    var html = '<article class="battle' + (large ? " large" : "") + '" id="card-' + (large ? "today-" : "") + b.id + '" data-battle="' + b.id + '">';
+    html += '<div class="battle-top">';
+    html += '<span class="chip-cat">' + esc(CATS[b.cat][lang]) + '</span>';
+    if(isToday) html += '<span class="chip-cat chip-today">' + esc(t("todayChip")) + '</span>';
+    html += '<p class="fun">' + esc(lang === "bn" ? b.lineBn : b.lineEn) + '</p>';
+    html += '</div>';
+    html += '<div class="versus">' + sideHtml(b, "a") + sideHtml(b, "b") + '<span class="vs-badge" aria-hidden="true">VS</span></div>';
+    if(voted){
+      html += '<div class="result-bar" role="img" aria-label="' + esc(nameOf(b.a)) + ' ' + pctA + '%, ' + esc(nameOf(b.b)) + ' ' + (100 - pctA) + '%">'
+        + '<span class="seg" style="width:' + pctA + '%;background:' + b.ca + '"></span>'
+        + '<span class="seg" style="width:' + (100 - pctA) + '%;background:' + b.cb + '"></span></div>';
+      html += '<p class="tally-note">' + esc(t("tallyNote")) + '</p>';
+    }else{
+      html += '<p class="blind-note">' + LOCK_ICON + esc(t("blindNote")) + '</p>';
+    }
+    html += '<div class="battle-foot"><span class="share-label">' + esc(t("challenge")) + '</span>';
+    html += '<a class="share-btn" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(shareText + " " + url) + '">' + WA_ICON + 'WhatsApp</a>';
+    html += '<a class="share-btn" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url) + '">' + FB_ICON + 'Facebook</a>';
+    if(voted) html += '<span class="change-note">' + esc(t("votesSoFar", {n:approx(total)})) + '</span>';
+    html += '</div></article>';
+    return html;
+  }
+
+  var activeCat = "All";
+  var searchTerm = "";
+
+  function renderToday(){
+    document.getElementById("todayBattle").innerHTML = battleHtml(todayBattle, true);
+    var today = new Date();
+    document.getElementById("todayDate").textContent =
+      today.toLocaleDateString(lang === "bn" ? "bn-BD" : "en-GB", {weekday:"long", day:"numeric", month:"long"});
+  }
+  function renderGrid(){
+    var term = searchTerm.trim().toLowerCase();
+    var list = BATTLES.filter(function(b){
+      if(activeCat !== "All" && b.cat !== activeCat) return false;
+      if(!term) return true;
+      var hay = (b.a.en + " " + b.b.en + " " + b.a.bn + " " + b.b.bn + " " + b.cat + " " + CATS[b.cat].bn + " " + b.lineEn + " " + b.lineBn).toLowerCase();
+      return hay.indexOf(term) !== -1;
+    });
+    document.getElementById("battleGrid").innerHTML = list.map(function(b){ return battleHtml(b, false); }).join("");
+    document.getElementById("emptyState").hidden = list.length > 0;
+  }
+  function renderProgress(){
+    var n = 0;
+    BATTLES.forEach(function(b){ if(votes[b.id]) n++; });
+    document.getElementById("progressText").textContent =
+      n === BATTLES.length ? t("progressAll", {total:bnNum(BATTLES.length)})
+                           : t("progress0", {n:bnNum(n), total:bnNum(BATTLES.length)});
+    document.getElementById("progressFill").style.width = Math.round(n / BATTLES.length * 100) + "%";
+  }
+  function renderChips(){
+    var chipsEl = document.getElementById("chips");
+    chipsEl.innerHTML = CATEGORIES.map(function(c){
+      var label = c === "All" ? t("all") : CATS[c][lang];
+      return '<button type="button" class="chip" data-cat="' + c + '" aria-pressed="' + (c === activeCat ? "true" : "false") + '">' + esc(label) + '</button>';
+    }).join("");
+  }
+  function renderTicker(){
+    var items = BATTLES.map(function(b){
+      return '<span><b>VS</b> ' + esc(nameOf(b.a)) + ' vs ' + esc(nameOf(b.b)) + '</span>';
+    }).join("");
+    document.getElementById("tickerTrack").innerHTML = items + items;
+  }
+
+  /* ================= arena ================= */
+  function roundDefs(){
+    return [
+      {key:"r16", title:t("round16"), matches:8},
+      {key:"qf",  title:t("qf"), matches:4},
+      {key:"sf",  title:t("sf"), matches:2},
+      {key:"f",   title:t("final"), matches:1}
+    ];
+  }
+  function foodByName(en){
+    for(var i=0;i<FOODS.length;i++){ if(FOODS[i].en === en) return FOODS[i]; }
+    return null;
+  }
+  function matchParticipants(rounds, roundIdx, matchIdx){
+    if(roundIdx === 0) return [FOODS[matchIdx*2], FOODS[matchIdx*2+1]];
+    var prev = rounds[roundIdx-1].key;
+    var w1 = arenaPicks[prev + "-" + (matchIdx*2)];
+    var w2 = arenaPicks[prev + "-" + (matchIdx*2+1)];
+    return [w1 ? foodByName(w1) : null, w2 ? foodByName(w2) : null];
+  }
+  function cleanArena(){
+    var rounds = roundDefs();
+    var changed = true;
+    while(changed){
+      changed = false;
+      rounds.forEach(function(round, ri){
+        for(var m=0;m<round.matches;m++){
+          var id = round.key + "-" + m;
+          var pick = arenaPicks[id];
+          if(!pick) continue;
+          var parts = matchParticipants(rounds, ri, m);
+          var ok = parts.some(function(p){ return p && p.en === pick; });
+          if(!ok){ delete arenaPicks[id]; changed = true; }
+        }
+      });
+    }
+  }
+  function arenaPickHtml(round, m, food, slotLabel){
+    var id = round.key + "-" + m;
+    if(!food){
+      return '<button type="button" class="arena-pick" disabled><span class="alt">' + esc(slotLabel) + '</span></button>';
+    }
+    var picked = arenaPicks[id] === food.en;
+    return '<button type="button" class="arena-pick' + (picked ? " picked" : "") + '" data-arena="' + id + '" data-food="' + esc(food.en) + '" aria-pressed="' + (picked ? "true" : "false") + '">'
+      + '<span class="main">' + esc(nameOf(food)) + '</span><span class="alt">' + esc(altOf(food)) + '</span></button>';
+  }
+  function renderArena(){
+    cleanArena();
+    var rounds = roundDefs();
+    var decided = 0;
+    var html = "";
+    rounds.forEach(function(round, ri){
+      html += '<div class="round-col"><h3>' + esc(round.title) + '</h3><div class="matches">';
+      for(var m=0;m<round.matches;m++){
+        var id = round.key + "-" + m;
+        if(arenaPicks[id]) decided++;
+        var parts = matchParticipants(rounds, ri, m);
+        var prevTitle = ri > 0 ? rounds[ri-1].title : "";
+        html += '<div class="match"><div class="match-no">' + esc(round.title) + ' · ' + esc(t("match")) + ' ' + bnNum(m+1) + '</div>';
+        html += arenaPickHtml(round, m, parts[0], t("winnerOf", {round:prevTitle, n:bnNum(m*2+1)}));
+        html += '<div class="divider"></div>';
+        html += arenaPickHtml(round, m, parts[1], t("winnerOf", {round:prevTitle, n:bnNum(m*2+2)}));
+        html += '</div>';
+      }
+      html += '</div></div>';
+    });
+    document.getElementById("bracket").innerHTML = html;
+    document.getElementById("arenaProgress").textContent = t("arenaProgress", {n:bnNum(decided)});
+    var champ = arenaPicks["f-0"] ? foodByName(arenaPicks["f-0"]) : null;
+    var box = document.getElementById("championBox");
+    if(champ){
+      box.innerHTML = '<div class="crown" aria-hidden="true">★</div><h3>' + esc(t("yourChampion")) + '</h3>'
+        + '<div class="name">' + esc(nameOf(champ)) + ' · ' + esc(altOf(champ)) + '</div>'
+        + '<p class="sub">' + esc(t("championSub")) + '</p>';
+    }else{
+      box.innerHTML = '<div class="crown" aria-hidden="true">★</div><h3>' + esc(t("champion")) + '</h3>'
+        + '<div class="name">?</div>'
+        + '<p class="sub">' + esc(t("championEmptySub")) + '</p>';
+    }
+  }
+
+  /* ================= comparisons / guides / faq ================= */
+  function renderComparisons(){
+    document.getElementById("compareGrid").innerHTML = COMPARISONS.map(function(c){
+      function list(points){ return "<ul>" + points.map(function(p){ return "<li>" + esc(p) + "</li>"; }).join("") + "</ul>"; }
+      return '<article class="compare"><h3>' + esc(nameOf(c.a)) + ' <span class="v">vs</span> ' + esc(nameOf(c.b)) + '</h3>'
+        + '<div class="cols"><div><h4>' + esc(nameOf(c.a)) + '</h4>' + list(c.pointsA[lang]) + '</div>'
+        + '<div class="col-b"><h4>' + esc(nameOf(c.b)) + '</h4>' + list(c.pointsB[lang]) + '</div></div>'
+        + '<p class="verdict"><strong>' + esc(t("verdict")) + '</strong> ' + esc(lang === "bn" ? c.verdictBn : c.verdictEn) + '</p></article>';
+    }).join("");
+  }
+  function renderGuides(){
+    document.getElementById("guideGrid").innerHTML = GUIDES.map(function(g){
+      var body = (lang === "bn" ? g.bodyBn : g.bodyEn).map(function(p){ return "<p>" + esc(p) + "</p>"; }).join("");
+      return '<article class="guide"><span class="tag">' + esc(lang === "bn" ? g.tagBn : g.tagEn) + '</span>'
+        + '<h3>' + esc(lang === "bn" ? g.titleBn : g.titleEn) + '</h3>'
+        + '<p>' + esc(lang === "bn" ? g.introBn : g.introEn) + '</p>'
+        + '<details><summary>' + esc(t("readMore")) + '</summary>' + body + '</details></article>';
+    }).join("");
+  }
+  function renderFaq(){
+    document.getElementById("faqList").innerHTML = FAQS.map(function(f){
+      return '<details class="faq"><summary>' + esc(lang === "bn" ? f.qBn : f.qEn) + '</summary>'
+        + '<p>' + esc(lang === "bn" ? f.aBn : f.aEn) + '</p></details>';
+    }).join("");
+  }
+
+  /* ================= info pages ================= */
+  var currentPage = null;
+  function renderPage(key){
+    var p = PAGES[key];
+    if(!p) return;
+    currentPage = key;
+    var sections = lang === "bn" ? p.sectionsBn : p.sectionsEn;
+    var html = '<p class="kicker">ChooseVS</p>'
+      + '<h1>' + esc(lang === "bn" ? p.titleBn : p.titleEn) + '</h1>'
+      + '<p class="updated">' + esc(t("updated")) + '</p>'
+      + '<p>' + esc(lang === "bn" ? p.introBn : p.introEn) + '</p>';
+    if(key === "contact"){
+      var L = lang === "bn"
+        ? {email:"ইমেইল",emailSub:"সব ধরনের জিজ্ঞাসার জন্য আমাদের লেখো",reply:"উত্তরের সময়",replySub:"সাধারণত ২–৩ কর্মদিবসের মধ্যে",
+           name:"তোমার নাম",yourEmail:"তোমার ইমেইল",topic:"বিষয়",message:"তোমার বার্তা",send:"ইমেইল অ্যাপে পাঠাও",
+           topics:["সাধারণ প্রশ্ন","লড়াইয়ের পরামর্শ","সংশোধন","বিজ্ঞাপন ও অংশীদারিত্ব","সংবাদমাধ্যম","অন্যান্য"]}
+        : {email:"Email us",emailSub:"For every kind of enquiry",reply:"Response time",replySub:"Usually within 2–3 business days",
+           name:"Your name",yourEmail:"Your email",topic:"Topic",message:"Your message",send:"Send via email app",
+           topics:["General question","Battle suggestion","Correction","Advertising & partnerships","Press","Other"]};
+      html += '<div class="contact-cards">'
+        + '<div class="contact-card"><h3>' + esc(L.email) + '</h3><p><a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a><br>' + esc(L.emailSub) + '</p></div>'
+        + '<div class="contact-card"><h3>' + esc(L.reply) + '</h3><p>' + esc(L.replySub) + '</p></div></div>';
+      html += '<form class="contact-form" id="contactForm">'
+        + '<label>' + esc(L.name) + '<input name="name" required autocomplete="name"></label>'
+        + '<label>' + esc(L.yourEmail) + '<input name="email" type="email" required autocomplete="email"></label>'
+        + '<label>' + esc(L.topic) + '<select name="topic">'
+        + L.topics.map(function(x){ return '<option>' + esc(x) + '</option>'; }).join("")
+        + '</select></label>'
+        + '<label>' + esc(L.message) + '<textarea name="message" required></textarea></label>'
+        + '<button type="submit" class="btn btn-primary">' + esc(L.send) + '</button></form>';
+    }
+    html += sections.map(function(s){
+      return '<h2>' + esc(s[0]) + '</h2><p>' + esc(s[1]) + '</p>';
+    }).join("");
+    html += '<p style="margin-top:30px"><a href="#battles">' + esc(t("backHome")) + '</a></p>';
+    document.getElementById("pageCard").innerHTML = html;
+    document.getElementById("pageNav").innerHTML = PAGE_ORDER.map(function(k){
+      var label = lang === "bn" ? PAGES[k].navBn : PAGES[k].navEn;
+      return '<a href="#/' + k + '"' + (k === key ? ' aria-current="page"' : '') + '>' + esc(label) + '</a>';
+    }).join("");
+    var form = document.getElementById("contactForm");
+    if(form){
+      form.addEventListener("submit", function(e){
+        e.preventDefault();
+        var fd = new FormData(form);
+        var subject = "[ChooseVS] " + fd.get("topic") + " — " + fd.get("name");
+        var body = fd.get("message") + "\n\n— " + fd.get("name") + " (" + fd.get("email") + ")";
+        var a = document.createElement("a");
+        a.href = "mailto:" + CONTACT_EMAIL
+          + "?subject=" + encodeURIComponent(subject)
+          + "&body=" + encodeURIComponent(body);
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      });
+    }
+    document.title = (lang === "bn" ? p.titleBn : p.titleEn) + " — ChooseVS";
+  }
+
+  /* ================= language ================= */
+  function applyLang(newLang){
+    lang = newLang;
+    document.documentElement.lang = lang === "bn" ? "bn" : "en";
+    document.getElementById("langEn").setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+    document.getElementById("langBn").setAttribute("aria-pressed", lang === "bn" ? "true" : "false");
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      el.textContent = t(el.getAttribute("data-i18n"));
+    });
+    document.getElementById("search").placeholder = t("searchPh");
+    document.getElementById("copyright").textContent =
+      "© " + bnNum(new Date().getFullYear()) + " ChooseVS. " +
+      (lang === "bn" ? "সর্বস্বত্ব সংরক্ষিত।" : "All rights reserved.");
+    if(!currentPage){
+      document.title = lang === "bn"
+        ? "ChooseVS — একটা বেছে নাও। দেখো সবাই কী ভাবছে।"
+        : "ChooseVS — Pick a side. See what everyone thinks.";
+    }
+    renderTicker();
+    renderToday();
+    renderChips();
+    renderGrid();
+    renderProgress();
+    renderArena();
+    renderComparisons();
+    renderGuides();
+    renderFaq();
+    if(currentPage) renderPage(currentPage);
+  }
+  var manualLang = false;
+  document.getElementById("langEn").addEventListener("click", function(){ manualLang = true; applyLang("en"); });
+  document.getElementById("langBn").addEventListener("click", function(){ manualLang = true; applyLang("bn"); });
+  function detectCountryLang(){
+    // On the live site (served through Cloudflare) /cdn-cgi/trace reports the
+    // visitor's country as loc=XX. Bangladesh -> Bangla, anywhere else -> English.
+    // Anywhere the endpoint is unavailable, the browser-language/time-zone
+    // detection already applied simply stands.
+    try{
+      if(new URLSearchParams(window.location.search).get("lang")) return;
+    }catch(e){}
+    if(!window.fetch) return;
+    window.fetch("/cdn-cgi/trace", {credentials:"omit"})
+      .then(function(r){ return r.ok ? r.text() : ""; })
+      .then(function(txt){
+        if(manualLang || !txt) return;
+        var m = /(?:^|\n)loc=([A-Z]{2})/.exec(txt);
+        if(!m) return;
+        applyLang(m[1] === "BD" ? "bn" : "en");
+      })
+      .catch(function(){});
+  }
+
+  /* ================= routing ================= */
+  function route(){
+    var hash = window.location.hash || "";
+    var pageMatch = /^#\/?(about|contact|privacy|terms|cookies|disclaimer|editorial|advertise)$/.exec(hash);
+    if(pageMatch){
+      document.getElementById("homeView").hidden = true;
+      document.getElementById("pageView").hidden = false;
+      renderPage(pageMatch[1]);
+      window.scrollTo({top:0, left:0, behavior:"instant"});
+      return;
+    }
+    var wasPage = !!currentPage;
+    currentPage = null;
+    document.getElementById("homeView").hidden = false;
+    document.getElementById("pageView").hidden = true;
+    document.title = lang === "bn"
+      ? "ChooseVS — একটা বেছে নাও। দেখো সবাই কী ভাবছে।"
+      : "ChooseVS — Pick a side. See what everyone thinks.";
+    if(hash.indexOf("#battle=") !== -1){ openDeepLink(); return; }
+    if(wasPage && hash && hash !== "#top"){
+      var target = document.querySelector(hash);
+      if(target) window.setTimeout(function(){ target.scrollIntoView({behavior:"smooth"}); }, 30);
+    }
+  }
+  window.addEventListener("hashchange", route);
+
+  function openDeepLink(){
+    var m = /#battle=([a-z0-9-]+)/i.exec(window.location.hash || "");
+    if(!m) return;
+    var b = battleById(m[1].toLowerCase());
+    if(!b) return;
+    if(activeCat !== "All" || searchTerm){
+      activeCat = "All"; searchTerm = "";
+      document.getElementById("search").value = "";
+      renderChips(); renderGrid();
+    }
+    var card = document.getElementById("card-" + b.id);
+    if(card){
+      card.scrollIntoView({behavior:"smooth", block:"start"});
+      card.classList.remove("flash");
+      void card.offsetWidth;
+      card.classList.add("flash");
+    }
+  }
+
+  /* ================= events ================= */
+  document.addEventListener("click", function(e){
+    var voteBtn = e.target.closest("[data-vote]");
+    if(voteBtn){
+      var id = voteBtn.getAttribute("data-vote");
+      var side = voteBtn.getAttribute("data-side");
+      var b = battleById(id);
+      if(!b) return;
+      var wasVoted = !!votes[id];
+      if(votes[id] === side){
+        toast(t("toastAlready", {name:nameOf(b[side])}));
+        return;
+      }
+      votes[id] = side;
+      save("choosevs_votes_v1", votes);
+      renderToday(); renderGrid(); renderProgress();
+      toast(wasVoted ? t("toastChanged", {name:nameOf(b[side])})
+                     : t("toastPicked", {name:nameOf(b[side])}));
+      return;
+    }
+    var arenaBtn = e.target.closest("[data-arena]");
+    if(arenaBtn){
+      var matchId = arenaBtn.getAttribute("data-arena");
+      var food = arenaBtn.getAttribute("data-food");
+      arenaPicks[matchId] = food;
+      cleanArena();
+      save("choosevs_arena_v1", arenaPicks);
+      renderArena();
+      if(matchId === "f-0"){
+        var f = foodByName(food);
+        toast(t("toastChampion", {name:f ? nameOf(f) : food}));
+        document.getElementById("championBox").scrollIntoView({behavior:"smooth", block:"center"});
+      }
+      return;
+    }
+    var chipBtn = e.target.closest("[data-cat]");
+    if(chipBtn){
+      activeCat = chipBtn.getAttribute("data-cat");
+      renderChips(); renderGrid();
+    }
+  });
+
+  document.getElementById("search").addEventListener("input", function(e){
+    searchTerm = e.target.value;
+    renderGrid();
+  });
+  document.getElementById("clearFilters").addEventListener("click", function(){
+    searchTerm = ""; activeCat = "All";
+    document.getElementById("search").value = "";
+    renderChips(); renderGrid();
+  });
+  document.getElementById("arenaReset").addEventListener("click", function(){
+    arenaPicks = {};
+    save("choosevs_arena_v1", arenaPicks);
+    renderArena();
+    toast(t("toastReset"));
+  });
+
+  /* ================= init ================= */
+  applyLang(detectLang());
+  route();
+  detectCountryLang();
+})();
+</script>
+</body>
+</html>
